@@ -5,7 +5,7 @@ Lyph regroupe les mods Minecraft de Lyphmeno (Lyphmeno), sur le modèle des dév
 ## Les mods
 | Mod | Dépôt | État |
 |---|---|---|
-| LyphPortals | [Lyphmods/LyphPortals](https://github.com/Lyphmods/LyphPortals) | En développement (rendu des vues, compatibilité shaders) |
+| LyphPortals | [Lyphmods/LyphPortals](https://github.com/Lyphmods/LyphPortals) | **En pause** (2026-12-08) jusqu'à la version de Minecraft qui ajoutera la nouvelle dimension annoncée pour 2027, probablement la version jouée ; voir son docs/TODO.md |
 
 Idée en cours : refaire des mods appréciés qui ne sont plus disponibles sur les versions récentes ou pas sur le bon loader. Avant d'en reprendre un, **vérifier sa licence** : une licence libre (MIT, LGPL, MPL…) permet de le porter ; « All Rights Reserved » interdit de reprendre son code ou ses textures, on recode alors l'idée de zéro, avec nos propres assets.
 
