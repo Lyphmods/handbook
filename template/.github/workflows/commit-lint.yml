@@ -1,5 +1,5 @@
 # Checks every pushed commit against the Lyph git rules (Lyphmods/handbook, GIT.md):
-# Conventional Commits subject, author the creator, no agent attribution lines.
+# Conventional Commits subject, author Lyphmeno, no agent attribution lines.
 name: commit-lint
 on: [push]
 

@@ -38,7 +38,7 @@ Trois exigences pour chaque mod Lyph, parce qu'il finira dans un gros modpack :
 ## Documentation pensée pour l'IA
 - `CLAUDE.md` à la racine : court, il renvoie vers ce handbook et vers `docs/`.
 - `docs/README.md` indexe toute la doc du dépôt. Au minimum : `ROADMAP.md`, `DECISIONS.md`, `ARCHITECTURE.md`, `COMPATIBILITY.md`, `PORTING.md`, `IN_GAME_TESTING.md`.
-- Une décision prise → une entrée dans `DECISIONS.md`, avec la date et la raison. Ce qui y est décidé ne se change pas sans accord du créateur.
-- Ce qui doit être vérifié en jeu est dit clairement au créateur, avec quoi regarder, et écrit dans `IN_GAME_TESTING.md`.
-- Une correction que le créateur a dû faire deux fois devient une règle courte dans `CLAUDE.md`.
+- Une décision prise → une entrée dans `DECISIONS.md`, avec la date et la raison. Ce qui y est décidé ne se change pas sans accord de Lyphmeno.
+- Ce qui doit être vérifié en jeu est dit clairement à Lyphmeno, avec quoi regarder, et écrit dans `IN_GAME_TESTING.md`.
+- Une correction que Lyphmeno a dû faire deux fois devient une règle courte dans `CLAUDE.md`.
 - Une session de Claude Code par tâche, puis `/clear` : la doc sert de mémoire, pas l'historique de la conversation.

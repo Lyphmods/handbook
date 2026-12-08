@@ -4,7 +4,7 @@ Source de vérité commune à **tous les mods Lyph** et au modpack. Chaque mod a
 
 ## Pour un agent (Claude Code, Claude sur claude.ai)
 - Lire ce handbook **avant** de travailler sur un mod Lyph : `BRAND.md`, `ENGINEERING.md`, `GIT.md`, puis `STYLE.md` si la tâche touche aux visuels.
-- Ce qui est écrit ici ne se change pas sans accord explicite du créateur. Une décision commune nouvelle → elle est ajoutée ici, pas dans le dépôt d'un mod.
+- Ce qui est écrit ici ne se change pas sans accord explicite de Lyphmeno. Une décision commune nouvelle → elle est ajoutée ici, pas dans le dépôt d'un mod.
 - Les règles d'un mod précis (sa roadmap, ses décisions) restent dans son dépôt.
 
 ## Index

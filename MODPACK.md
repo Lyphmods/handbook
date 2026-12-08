@@ -18,7 +18,7 @@ Pour chaque mod : son rôle dans le pack, sa source, sa licence, les conflits co
 ## Choix du loader : ouvert
 Tous les mods d'un pack partagent le même loader, donc c'est le pack qui décide.
 - **Fabric** : suit les nouvelles versions en quelques heures ; écosystème des mods de performance et de rendu (Sodium, Iris).
-- **NeoForge** : la plupart des gros mods de contenu, dont **Create**, que le créateur aime beaucoup (son portage Fabric officiel ne suit plus les dernières versions ; seul un portage non officiel existe).
+- **NeoForge** : la plupart des gros mods de contenu, dont **Create**, que Lyphmeno aime beaucoup (son portage Fabric officiel ne suit plus les dernières versions ; seul un portage non officiel existe).
 - Méthode : lister les mods voulus, vérifier pour chacun sa version, son loader et sa licence, puis trancher. Les mods Lyph sont écrits pour pouvoir suivre l'un ou l'autre (ENGINEERING.md).
 
 ## Critères pour ajouter un mod
