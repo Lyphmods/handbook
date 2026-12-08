@@ -1,5 +1,5 @@
 # Checks every pushed commit against the Lyph git rules (Lyphmods/handbook, GIT.md):
-# Conventional Commits subject, author Lyphmeno, no agent attribution lines.
+# Conventional Commits subject, author the creator, no agent attribution lines.
 name: commit-lint
 on: [push]
 
@@ -27,9 +27,9 @@ jobs:
             if [ ${#subject} -gt 72 ]; then
               echo "::error::$id: subject longer than 72 characters"; status=1
             fi
-            if [ "$email" != "Lyphmeno@users.noreply.github.com" ]; then
-              echo "::error::$id: author must be Lyphmeno <Lyphmeno@users.noreply.github.com>, got $email"; status=1
-            fi
+            case "$email" in Lyphmeno@users.noreply.github.com|*+Lyphmeno@users.noreply.github.com) ;; *)
+              echo "::error::$id: author must be Lyphmeno <Lyphmeno@users.noreply.github.com>, got $email"; status=1 ;;
+            esac
             if echo "$message" | grep -Eiq 'co-authored-by|claude-session|generated with'; then
               echo "::error::$id: remove agent attribution lines from the message"; status=1
             fi
