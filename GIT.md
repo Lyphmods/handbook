@@ -2,7 +2,7 @@
 
 ## Auteur : le créateur, uniquement
 **Tous les commits et tous les push se font au nom du créateur**, quel que soit l'outil qui les écrit (Claude Code, session cloud, autre agent) :
-- Auteur et committer : `Lyphmeno <Lyphmeno@users.noreply.github.com>` (ou l.adresse noreply liée au compte, `<id>+Lyphmeno@users.noreply.github.com`, utilisée par le site de GitHub).
+- Auteur et committer : `Lyphmeno <Lyphmeno@users.noreply.github.com>` (ou l'adresse noreply liée au compte, `<id>+Lyphmeno@users.noreply.github.com`, utilisée par le site de GitHub).
 - **Aucune ligne d'attribution** à un agent : pas de `Co-Authored-By`, pas de `Claude-Session`, pas de « Generated with Claude Code », ni dans les commits ni dans les PR.
 - Dans une session cloud, régler l'identité avant le premier commit :
   ```
