@@ -1,0 +1,26 @@
+# Marque Lyph
+
+Lyph regroupe les mods Minecraft de Lyphmeno (Lyphmeno), sur le modèle des développeurs qui publient plusieurs mods sous un même nom (Alex's Mobs…). Objectif final : un **gros modpack immersif** réunissant les mods Lyph et des mods tiers (voir MODPACK.md).
+
+## Les mods
+| Mod | Dépôt | État |
+|---|---|---|
+| LyphPortals | [Lyphmods/LyphPortals](https://github.com/Lyphmods/LyphPortals) | En développement (rendu des vues, compatibilité shaders) |
+
+Idée en cours : refaire des mods appréciés qui ne sont plus disponibles sur les versions récentes ou pas sur le bon loader. Avant d'en reprendre un, **vérifier sa licence** : une licence libre (MIT, LGPL, MPL…) permet de le porter ; « All Rights Reserved » interdit de reprendre son code ou ses textures, on recode alors l'idée de zéro, avec nos propres assets.
+
+## Conventions de nommage
+| Élément | Convention | Exemple |
+|---|---|---|
+| Nom affiché | `Lyph<Nom>` | LyphPortals |
+| Dépôt GitHub | `Lyphmods/Lyph<Nom>` | Lyphmods/LyphPortals |
+| Mod ID | `lyph_<nom>` (minuscules, tiret bas) | `lyph_portals` |
+| Package Java | `io.github.lyphmods.<nom>` (ou un domaine, si Lyphmeno en achète un) | `io.github.lyphmods.portals` |
+| Fichier jar | `lyph_<nom>-<version>+<mc>` | `lyph_portals-0.1.0+26.2.jar` |
+
+Le mod ID se fixe **avant toute sortie** : le changer ensuite change l'identifiant de tous les objets et blocs, et les mondes existants les perdent.
+
+## Plus tard
+- Organisation « Lyph » sur Modrinth, qui regroupe les mods et le pack.
+- Une icône commune déclinée par mod, et un motif signature (voir STYLE.md).
+- Une bibliothèque partagée, **seulement** quand deux mods auront vraiment du code en commun.

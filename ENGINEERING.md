@@ -1,0 +1,44 @@
+# Règles techniques communes
+
+Trois exigences pour chaque mod Lyph, parce qu'il finira dans un gros modpack :
+1. **Compatible avec les autres mods du pack.** La vérification fait partie du développement, pas d'une étape finale.
+2. **Facile à mettre à jour**, voire fonctionnel tel quel sur les versions suivantes du jeu.
+3. **Une doc pensée pour l'IA**, pour qu'un agent puisse reprendre, porter ou corriger sans rien redemander.
+
+## Plateforme
+- Fabric pour commencer (rapide à suivre les nouvelles versions, écosystème Sodium et Iris). Java et version de Minecraft : les plus récentes.
+- Chaque mod est écrit pour pouvoir tourner **aussi sur NeoForge plus tard** : c'est le rôle de la séparation `core/` ci-dessous. Le loader du modpack sera choisi d'après les mods qu'on veut y mettre (MODPACK.md).
+
+## Architecture
+- `core/` : Java pur, **aucun import `net.minecraft.*` ni `net.fabricmc.*`** (JOML autorisé). Toute la logique qui peut y vivre y vit, avec des tests JUnit. Ce code ne bouge pas d'une version du jeu à l'autre.
+- `src/main` : code commun serveur et client ; `src/client` : client uniquement. Jamais de référence au client depuis `src/main`.
+- Une couche d'adaptation mince est la seule à toucher le jeu.
+- Contenu piloté par données (tags, recettes JSON, configuration) plutôt que codé en dur.
+- Rendu : par l'abstraction GPU de Minecraft (OpenGL et Vulkan), jamais d'appels OpenGL directs.
+
+## Compatibilité avec les autres mods
+- **Fabric API avant les mixins.** Un mixin seulement en dernier recours, commenté avec la raison pour laquelle aucune API ne convient. Jamais `@Overwrite`. Préférer MixinExtras (`@WrapOperation`, `@ModifyExpressionValue`) à `@Redirect`, qui empêche les autres mods de modifier le même endroit.
+- Intégrations avec d'autres mods dans un package `compat/`, chargé seulement si le mod est présent (`FabricLoader.isModLoaded`, plugin de mixins conditionnel). Leurs API en dépendance de **compilation seulement** : rien n'est embarqué.
+- Chaque dépôt tient `docs/COMPATIBILITY.md` : chaque mixin (cible, type, raison, risque de conflit), les mods cibles et leur état testé par version.
+- Mods cibles par défaut : Sodium, Iris avec un pack de shaders (référence : Bliss), ImmediatelyFast, Entity Culling, Lithium, Distant Horizons ou Voxy, et les mods du pack au fur et à mesure.
+- Un lancement de développement avec ces mods (ex. `./gradlew runShaders`), pour que chaque test en jeu teste aussi la compatibilité.
+
+## Mises à jour
+- Chaque dépôt tient `docs/PORTING.md` : l'inventaire de chaque point de contact avec Minecraft (mixins, classes, méthodes, pourquoi), et la procédure de portage qu'un agent peut suivre seul.
+- Versions épinglées dans `gradle.properties`.
+- Toujours vérifier une classe ou une méthode de Minecraft dans les sources (`./gradlew genSources`) plutôt que de deviner son nom.
+
+## Qualité
+- Code propre et lisible sur la durée : petites classes à une responsabilité, noms explicites, pas de code mort ni de code « au cas où ».
+- Chaque classe publique a une Javadoc courte qui dit **pourquoi** elle existe.
+- Duplication ou raccourci temporaire : corrigé tout de suite, ou noté dans la section « Dette technique » de la roadmap.
+- `./gradlew test` passe avant de déclarer une tâche finie ; la CI lance `./gradlew build` à chaque push.
+- Code, commentaires et noms en anglais ; docs en français ; indentation par tabulations.
+
+## Documentation pensée pour l'IA
+- `CLAUDE.md` à la racine : court, il renvoie vers ce handbook et vers `docs/`.
+- `docs/README.md` indexe toute la doc du dépôt. Au minimum : `ROADMAP.md`, `DECISIONS.md`, `ARCHITECTURE.md`, `COMPATIBILITY.md`, `PORTING.md`, `IN_GAME_TESTING.md`.
+- Une décision prise → une entrée dans `DECISIONS.md`, avec la date et la raison. Ce qui y est décidé ne se change pas sans accord de Lyphmeno.
+- Ce qui doit être vérifié en jeu est dit clairement à Lyphmeno, avec quoi regarder, et écrit dans `IN_GAME_TESTING.md`.
+- Une correction que Lyphmeno a dû faire deux fois devient une règle courte dans `CLAUDE.md`.
+- Une session de Claude Code par tâche, puis `/clear` : la doc sert de mémoire, pas l'historique de la conversation.
