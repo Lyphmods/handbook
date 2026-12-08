@@ -8,6 +8,8 @@ Lyph regroupe les mods Minecraft de Lyphmeno (Lyphmeno), sur le modèle des dév
 | LyphPortals | [Lyphmods/LyphPortals](https://github.com/Lyphmods/LyphPortals) | **En pause** (2026-12-08) jusqu'à la version de Minecraft qui ajoutera la nouvelle dimension annoncée pour 2027, probablement la version jouée ; voir son docs/TODO.md |
 | LyphBackpack | [Lyphmods/LyphBackpack](https://github.com/Lyphmods/LyphBackpack) | En développement (2026-12-08), Minecraft 26.3 ; spécification dans son docs/SPEC.md : sac à dos porté sur le dos, avec sac de couchage (passer la nuit sans changer son point de réapparition) ; améliorations sur un thème propre (améthyste ?) plutôt que fer, diamant, netherite. Premier mod Fabric + NeoForge dès le départ |
 
+Idée (2026-12-08) : des mods Lyph « de base » (essentials), dont une **tombe** qui protège l'inventaire à la mort ; LyphBackpack laisse donc tomber le sac à la mort, comme un objet.
+
 Idée en cours : refaire des mods appréciés qui ne sont plus disponibles sur les versions récentes ou pas sur le bon loader. Avant d'en reprendre un, **vérifier sa licence** : une licence libre (MIT, LGPL, MPL…) permet de le porter ; « All Rights Reserved » interdit de reprendre son code ou ses textures, on recode alors l'idée de zéro, avec nos propres assets.
 
 ## Conventions de nommage
