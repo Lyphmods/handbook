@@ -20,7 +20,7 @@ La configuration Gradle n'est pas copiée ici : elle évolue avec chaque version
    - `common/src/main/java/{{PACKAGE}}/` : `<Nom>.java` (identifiant, journal, `init()`) ; `core/` (Java pur) ; `client/` (client uniquement).
    - `common/src/test/java/{{PACKAGE}}/core/` : tests JUnit, dont `CoreIsolationTest` repris de LyphBackpack (vérifie que `core` n'importe ni Minecraft ni un loader).
    - `fabric/src/main/java/{{PACKAGE}}/fabric/` + `fabric.mod.json` ; `neoforge/src/main/java/{{PACKAGE}}/neoforge/` + `META-INF/neoforge.mods.toml`.
-6. Si le dépôt est vide, pousser d'abord les docs sur `main` (`docs: …`), puis la configuration Gradle sur `ci-check` (`build: set up the fabric and neoforge multiloader build`), et la fusionner dans `main` quand la CI est verte sur les deux loaders. Commits au nom de Lyphmeno (GIT.md).
+6. Si le dépôt est vide, pousser d'abord les docs sur `main` (`docs: …`) avec `commit-lint.yml` seulement (sans Gradle, `build.yml` serait rouge), puis la configuration Gradle et `build.yml` sur `ci-check` (`build: set up the fabric and neoforge multiloader build`), et la fusionner dans `main` quand la CI est verte sur les deux loaders. Commits au nom de Lyphmeno (GIT.md).
 7. Ajouter le mod dans `BRAND.md` du handbook.
 
 ## Contenu

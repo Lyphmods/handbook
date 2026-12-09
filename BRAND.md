@@ -7,7 +7,7 @@ Lyph regroupe les mods Minecraft de Lyphmeno (Lyphmeno), sur le modèle des dév
 |---|---|---|
 | LyphPortals | [Lyphmods/LyphPortals](https://github.com/Lyphmods/LyphPortals) | **En pause** (2026-12-08) jusqu'à la version de Minecraft qui ajoutera la nouvelle dimension annoncée pour 2027, probablement la version jouée ; voir son docs/TODO.md |
 | LyphBackpack | [Lyphmods/LyphBackpack](https://github.com/Lyphmods/LyphBackpack) | En développement (2026-12-08), Minecraft 26.3 ; spécification dans son docs/SPEC.md : sac à dos porté sur le dos, posable ; améliorations sur un thème propre (améthyste ?) plutôt que fer, diamant, netherite. Porte un sac de couchage si LyphSleepingBag est installé (dépendance optionnelle). Premier mod Fabric + NeoForge dès le départ |
-| LyphSleepingBag | [Lyphmods/LyphSleepingBag](https://github.com/Lyphmods/LyphSleepingBag) | Prévu (2026-12-09) : sac de couchage en 16 couleurs, pour dormir n'importe où et passer la nuit sans changer son point de réapparition. Autonome ; LyphBackpack l'accroche sur le sac s'il est présent |
+| LyphSleepingBag | [Lyphmods/LyphSleepingBag](https://github.com/Lyphmods/LyphSleepingBag) | En développement (2026-12-09), Minecraft 26.3 ; spécification dans son docs/SPEC.md : sac de couchage en 16 couleurs, pour dormir n'importe où et passer la nuit sans changer son point de réapparition. Autonome ; LyphBackpack l'accroche sur le sac s'il est présent, par une API publique |
 
 Idée (2026-12-08) : des mods Lyph « de base » (essentials), dont une **tombe** qui protège l'inventaire à la mort ; LyphBackpack laisse donc tomber le sac à la mort, comme un objet.
 

@@ -5,6 +5,7 @@
 | [../CLAUDE.md](../CLAUDE.md) | Règles du projet pour les agents | Au début de chaque session |
 | [Lyphmods/handbook](https://github.com/Lyphmods/handbook) | Règles communes à tous les mods Lyph | Au début de chaque session |
 | [TODO.md](TODO.md) | Vue courte de ce qui reste, par qui | Au début de chaque session |
+| [SPEC.md](SPEC.md) | Comportement du mod et cas limites | Avant de coder une fonctionnalité |
 | [ROADMAP.md](ROADMAP.md) | Étapes, ce qui est fait, ce qui reste, dette technique | Pour savoir quoi faire ensuite |
 | [DECISIONS.md](DECISIONS.md) | Décisions prises, avec leur raison | Avant de remettre un choix en cause |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Modules, packages et responsabilités | Avant de toucher à plusieurs modules |
