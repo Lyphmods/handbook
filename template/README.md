@@ -15,7 +15,7 @@ La configuration Gradle n'est pas copiée ici : elle évolue avec chaque version
 1. **Lyphmeno** crée le dépôt vide `Lyphmods/Lyph<Nom>` (privé). Un agent ne peut pas créer de dépôt.
 2. Copier le contenu de ce dossier à la racine du nouveau dépôt, y compris `.github/`.
 3. Reprendre de LyphBackpack : `settings.gradle`, `build.gradle`, `gradle.properties`, `build-logic/`, `gradle/`, `gradlew`, `gradlew.bat`, `.gitignore`, `.gitattributes`, et les `build.gradle` de `common/`, `fabric/`, `neoforge/`. Vérifier les versions (https://fabricmc.net/develop, https://projects.neoforged.net/neoforged/neoforge, NeoForm pour `common`) : la dernière version de Minecraft **disponible sur les deux loaders**.
-4. Remplacer partout les marqueurs : `{{NAME}}` (ex. `LyphBackpack`), `{{MOD_ID}}` (ex. `lyph_backpack`), `{{PACKAGE}}` (ex. `io.github.lyphmods.backpack`), `{{PITCH}}` (une phrase : ce que fait le mod).
+4. Remplacer partout les marqueurs (y compris dans `.github/smoke-server.sh`) : `{{NAME}}` (ex. `LyphBackpack`), `{{MOD_ID}}` (ex. `lyph_backpack`), `{{PACKAGE}}` (ex. `io.github.lyphmods.backpack`), `{{PITCH}}` (une phrase : ce que fait le mod).
 5. Arborescence de départ :
    - `common/src/main/java/{{PACKAGE}}/` : `<Nom>.java` (identifiant, journal, `init()`) ; `core/` (Java pur) ; `client/` (client uniquement).
    - `common/src/test/java/{{PACKAGE}}/core/` : tests JUnit, dont `CoreIsolationTest` repris de LyphBackpack (vérifie que `core` n'importe ni Minecraft ni un loader).
@@ -28,5 +28,6 @@ La configuration Gradle n'est pas copiée ici : elle évolue avec chaque version
 |---|---|
 | `CLAUDE.md` | Instructions pour les agents ; renvoie au handbook pour les règles communes |
 | `docs/` | Docs de départ : index, vue courte, roadmap, décisions, architecture, compatibilité, portage, tests en jeu. Ajouter `SPEC.md` (comportement et cas limites) avant de coder |
-| `.github/workflows/build.yml` | CI : un job par loader (`:common:build :<loader>:build`) à chaque push |
+| `.github/workflows/build.yml` | CI : un job par loader (`:common:build :<loader>:build`, puis démarrage d'un serveur) à chaque push |
+| `.github/smoke-server.sh` | CI : démarre un serveur dédié sur chaque loader et échoue s'il n'atteint pas « Done » ou si son journal signale une erreur du mod (enregistrement, états de blocs, JSON) ; ajouté le 2026-12-09 avec LyphSleepingBag |
 | `.github/workflows/commit-lint.yml` | CI : vérifie le format des messages et l'auteur des commits (GIT.md) |
