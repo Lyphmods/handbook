@@ -5,9 +5,23 @@ Lyph regroupe les mods Minecraft de Lyphmeno (Lyphmeno), sur le modèle des dév
 ## Les mods
 | Mod | Dépôt | État |
 |---|---|---|
+| LyphCore | [Lyphmods/LyphCore](https://github.com/Lyphmods/LyphCore) | Créé le 2026-12-10 : bibliothèque commune embarquée dans chaque mod Lyph (configuration, gestionnaire de mods dans le menu Échap) ; voir plus bas |
 | LyphPortals | [Lyphmods/LyphPortals](https://github.com/Lyphmods/LyphPortals) | **En pause** (2026-12-08) jusqu'à la version de Minecraft qui ajoutera la nouvelle dimension annoncée pour 2027, probablement la version jouée ; voir son docs/TODO.md |
 | LyphBackpack | [Lyphmods/LyphBackpack](https://github.com/Lyphmods/LyphBackpack) | En développement (2026-12-08), Minecraft 26.3 ; spécification dans son docs/SPEC.md : sac à dos porté sur le dos, posable ; améliorations sur un thème propre (améthyste ?) plutôt que fer, diamant, netherite. Porte un sac de couchage si LyphSleepingBag est installé (dépendance optionnelle). Premier mod Fabric + NeoForge dès le départ |
 | LyphSleepingBag | [Lyphmods/LyphSleepingBag](https://github.com/Lyphmods/LyphSleepingBag) | En développement (2026-12-09), Minecraft 26.3 ; spécification dans son docs/SPEC.md : sac de couchage en 16 couleurs, pour dormir n'importe où et passer la nuit sans changer son point de réapparition. Autonome ; LyphBackpack l'accroche sur le sac s'il est présent, par une API publique |
+
+## LyphCore : bibliothèque commune et gestionnaire de mods
+Décision de Lyphmeno (2026-12-10) : `Lyphmods/LyphCore` (mod ID `lyph_core`) est la bibliothèque commune à tous les mods Lyph. Rôle, et rien d'autre tant que deux mods n'ont pas besoin d'autre chose :
+- la configuration de chaque mod Lyph ;
+- un bouton « Lyph » dans le menu Échap, qui ouvre un gestionnaire listant les mods Lyph installés et leurs options ;
+- la synchronisation serveur → client des réglages.
+
+Trois sortes d'options dans le gestionnaire :
+1. **Client** (affichage, sons…) : chaque joueur décide pour lui, effet immédiat.
+2. **Gameplay serveur** (ex. la tombe) : le propriétaire du monde décide pour tous ; en solo c'est le joueur, sur un serveur seul un op peut les changer (grisées pour les autres).
+3. **Contenu enregistré** (blocs, objets) : ne se retire pas en partie ; au plus on coupe sa recette ou son comportement. Le désinstaller, c'est retirer le `.jar`.
+
+Chaque mod Lyph **embarque** LyphCore (jar-in-jar, Fabric et NeoForge) : le joueur n'a rien à installer en plus, et le loader garde la version la plus récente quand plusieurs mods l'embarquent. Son API ne fait donc qu'ajouter entre deux versions, jamais retirer ni changer (sinon version majeure et `BREAKING CHANGE`). Raison : un menu unique pour tous les mods Lyph, même installés seuls, sans l'erreur « dépendance manquante » des bibliothèques à télécharger à part.
 
 ## Petits mods de confort : LyphEssentials
 Règle de Lyphmeno (2026-12-10) : un **petit ajout de confort** (quelques classes, sans nouveaux blocs, objets ni textures) ne prend pas son propre dépôt. Il devient un **module de LyphEssentials** (dépôt `Lyphmods/LyphEssentials`, mod ID `lyph_essentials`), qu'on active ou désactive dans la configuration, sur le modèle de Quark. Un ajout qui prend de l'ampleur (blocs, objets, textures, API dont d'autres mods dépendent) a son propre dépôt `Lyphmods/Lyph<Nom>`, comme LyphSleepingBag. Raison : le montage Fabric + NeoForge et les docs obligatoires coûtent plus cher que le code d'un petit mod.
@@ -30,4 +44,3 @@ Le mod ID se fixe **avant toute sortie** : le changer ensuite change l'identifia
 ## Plus tard
 - Organisation « Lyph » sur Modrinth, qui regroupe les mods et le pack.
 - Une icône commune déclinée par mod, et un motif signature (voir STYLE.md).
-- Une bibliothèque partagée, **seulement** quand deux mods auront vraiment du code en commun.
