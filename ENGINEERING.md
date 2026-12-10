@@ -17,6 +17,9 @@ Trois exigences pour chaque mod Lyph, parce qu'il finira dans un gros modpack :
 - Contenu piloté par données (tags, recettes JSON, configuration) plutôt que codé en dur.
 - Rendu : par l'abstraction GPU de Minecraft (OpenGL et Vulkan), jamais d'appels OpenGL directs.
 
+## Touches
+- **Toute touche ajoutée par un mod est une touche du jeu**, modifiable par le joueur dans Options › Commandes, rangée dans une catégorie au nom du mod (`KeyMapping`, enregistré par l'API de chaque loader). Jamais de touche codée en dur. Une touche par défaut qui entre en conflit avec le jeu ou avec un mod cible est changée (règle de Lyphmeno, 2026-12-10).
+
 ## Compatibilité avec les autres mods
 - **Fabric API avant les mixins.** Un mixin seulement en dernier recours, commenté avec la raison pour laquelle aucune API ne convient. Jamais `@Overwrite`. Préférer MixinExtras (`@WrapOperation`, `@ModifyExpressionValue`) à `@Redirect`, qui empêche les autres mods de modifier le même endroit.
 - Intégrations avec d'autres mods dans un package `compat/`, chargé seulement si le mod est présent (`FabricLoader.isModLoaded`, plugin de mixins conditionnel). Leurs API en dépendance de **compilation seulement** : rien n'est embarqué.
