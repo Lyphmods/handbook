@@ -9,6 +9,7 @@ Trois exigences pour chaque mod Lyph, parce qu'il finira dans un gros modpack :
 - Fabric pour commencer (rapide à suivre les nouvelles versions, écosystème Sodium et Iris). Java et version de Minecraft : les plus récentes.
 - **Tous les mods Lyph tournent sur Fabric et sur NeoForge**, sur une base `core/` commune (règle de Lyphmeno, 2026-12-08). Pas l'ancien Forge : le contenu moderne et les gros modpacks sont passés à NeoForge ; à revoir seulement si un mod indispensable au pack n'existe que pour Forge. Chaque mod doit donc **passer facilement de Fabric à NeoForge** (demande de Lyphmeno, 2026-12-08) : un module commun (logique `core/` et code Minecraft sans API de loader) et un module fin par loader (événements, réseau, enregistrements, mixins propres au loader), sur le modèle « multiloader » courant (Fabric Loom et ModDevGradle). Pas de couche d'abstraction tierce embarquée comme Architectury. Un nouveau mod part directement de cette organisation ; LyphPortals y passera au portage vers la prochaine version.
 - Le loader du modpack sera choisi d'après les mods qu'on veut y mettre (MODPACK.md).
+- Un petit ajout de confort est un module de LyphEssentials, pas un mod à part (voir BRAND.md, règle du 2026-12-10). Chaque module : son package, son interrupteur dans la configuration et sa section dans la doc du dépôt.
 
 ## Architecture
 - `core/` : Java pur, **aucun import `net.minecraft.*` ni `net.fabricmc.*`** (JOML autorisé). Toute la logique qui peut y vivre y vit, avec des tests JUnit. Ce code ne bouge pas d'une version du jeu à l'autre.
