@@ -11,6 +11,7 @@ Trois exigences pour chaque mod Lyph, parce qu'il finira dans un gros modpack :
 - Le loader du modpack sera choisi d'après les mods qu'on veut y mettre (MODPACK.md).
 - Un petit ajout de confort est un module de LyphEssentials, pas un mod à part (voir BRAND.md, règle du 2026-12-10). Chaque module : son package, son interrupteur dans la configuration et sa section dans la doc du dépôt.
 - **Chaque mod Lyph embarque LyphCore** (jar-in-jar) et déclare sa configuration par son API, pour apparaître dans le gestionnaire du menu Échap (voir BRAND.md, décision du 2026-12-10). Pas de bibliothèque de configuration tierce.
+- **Partage de jars entre mods Lyph** (LyphCore, jars d'API) : par le dépôt Maven public [Lyphmods/maven](https://github.com/Lyphmods/maven) (décision de Lyphmeno, 2026-12-10). Chaque mod y publie ses versions depuis sa CI ; personne n'y écrit à la main ; un mod qui en dépend déclare la version voulue dans `gradle.properties`. Les dépôts des mods restent privés. Écarté : copier les jars dans `libs/` (à recopier dans chaque dépôt à chaque version), GitHub Packages (jeton même pour lire).
 
 ## Architecture
 - `core/` : Java pur, **aucun import `net.minecraft.*` ni `net.fabricmc.*`** (JOML autorisé). Toute la logique qui peut y vivre y vit, avec des tests JUnit. Ce code ne bouge pas d'une version du jeu à l'autre.
