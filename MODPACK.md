@@ -1,27 +1,27 @@
-# Le modpack Lyph
+# The Lyph modpack
 
-_Pas encore commencé (2026-12-08)._
+_Not started yet (2026-12-08)._
 
-## Objectif
-Un gros modpack immersif et beau, dans l'esprit de Sensible MC, sur la dernière version du jeu (ère Vulkan), avec les mods Lyph et des mods tiers.
+## Goal
+A big, immersive and beautiful modpack, in the spirit of Sensible MC, on the latest version of the game (Vulkan era), with Lyph mods and third-party mods.
 
-## Outil : packwiz
-- Le pack est un dépôt git dans l'organisation (nom à fixer, ex. `Lyphmods/LyphPack`), géré avec [packwiz](https://packwiz.infra.link/) : chaque mod est un petit fichier `.pw.toml` (source, version, hash), pas un `.jar`.
-- Commandes : `packwiz init`, `packwiz modrinth add <mod>`, `packwiz update --all`, `packwiz remove <mod>`, `packwiz modrinth export` (fichier `.mrpack` pour Prism ou le launcher Modrinth).
-- Chaque ajout ou mise à jour est un commit : on revient en arrière si une mise à jour casse le pack.
-- La configuration des mods (`config/`) est versionnée dans le même dépôt.
-- Préférer les mods publiés sur Modrinth (export sans téléchargement manuel).
+## Tool: packwiz
+- The pack is a git repository in the organization (name to be decided, e.g. `Lyphmods/LyphPack`), managed with [packwiz](https://packwiz.infra.link/): each mod is a small `.pw.toml` file (source, version, hash), not a `.jar`.
+- Commands: `packwiz init`, `packwiz modrinth add <mod>`, `packwiz update --all`, `packwiz remove <mod>`, `packwiz modrinth export` (`.mrpack` file for Prism or the Modrinth launcher).
+- Each addition or update is a commit: we can go back if an update breaks the pack.
+- Mod configuration (`config/`) is versioned in the same repository.
+- Prefer mods published on Modrinth (export without manual download).
 
-## `MODS.md` du pack
-Pour chaque mod : son rôle dans le pack, sa source, sa licence, les conflits connus, et une alternative si elle existe.
+## The pack's `MODS.md`
+For each mod: its role in the pack, its source, its licence, known conflicts, and an alternative if there is one.
 
-## Choix du loader : ouvert
-Tous les mods d'un pack partagent le même loader, donc c'est le pack qui décide.
-- **Fabric** : suit les nouvelles versions en quelques heures ; écosystème des mods de performance et de rendu (Sodium, Iris).
-- **NeoForge** : la plupart des gros mods de contenu, dont **Create**, que Lyphmeno aime beaucoup (son portage Fabric officiel ne suit plus les dernières versions ; seul un portage non officiel existe).
-- Méthode : lister les mods voulus, vérifier pour chacun sa version, son loader et sa licence, puis trancher. Les mods Lyph sont écrits pour pouvoir suivre l'un ou l'autre (ENGINEERING.md).
+## Loader choice: open
+All the mods of a pack share the same loader, so the pack decides.
+- **Fabric**: follows new versions within hours; ecosystem of performance and rendering mods (Sodium, Iris).
+- **NeoForge**: most big content mods, including **Create**, which Lyphmeno likes a lot (its official Fabric port no longer follows the latest versions; only an unofficial port exists).
+- Method: list the wanted mods, check each one's version, loader and licence, then decide. Lyph mods are written to follow either (ENGINEERING.md).
 
-## Critères pour ajouter un mod
-- Disponible sur la version du pack, et maintenu.
-- Cohérent avec la direction artistique (STYLE.md) : pas de couleurs flashy, respect du cubique.
-- Compatible avec le rendu du pack (Sodium, shaders) et avec les mods Lyph.
+## Criteria for adding a mod
+- Available on the pack's version, and maintained.
+- Consistent with the art direction (STYLE.md): no flashy colours, respects the cubic look.
+- Compatible with the pack's rendering (Sodium, shaders) and with Lyph mods.

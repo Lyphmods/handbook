@@ -1,57 +1,60 @@
-# Règles techniques communes
+# Shared technical rules
 
-Trois exigences pour chaque mod Lyph, parce qu'il finira dans un gros modpack :
-1. **Compatible avec les autres mods du pack.** La vérification fait partie du développement, pas d'une étape finale.
-2. **Facile à mettre à jour**, voire fonctionnel tel quel sur les versions suivantes du jeu.
-3. **Une doc pensée pour l'IA**, pour qu'un agent puisse reprendre, porter ou corriger sans rien redemander.
+Three requirements for every Lyph mod, because it will end up in a big modpack:
+1. **Compatible with the other mods of the pack.** Checking it is part of development, not a final step.
+2. **Easy to update**, ideally working as is on later versions of the game.
+3. **Docs written for AI**, so an agent can resume, port or fix without asking anything again.
 
-## Plateforme
-- Fabric pour commencer (rapide à suivre les nouvelles versions, écosystème Sodium et Iris). Java et version de Minecraft : les plus récentes.
-- **Tous les mods Lyph tournent sur Fabric et sur NeoForge**, sur une base `core/` commune (règle de Lyphmeno, 2026-12-08). Pas l'ancien Forge : le contenu moderne et les gros modpacks sont passés à NeoForge ; à revoir seulement si un mod indispensable au pack n'existe que pour Forge. Chaque mod doit donc **passer facilement de Fabric à NeoForge** (demande de Lyphmeno, 2026-12-08) : un module commun (logique `core/` et code Minecraft sans API de loader) et un module fin par loader (événements, réseau, enregistrements, mixins propres au loader), sur le modèle « multiloader » courant (Fabric Loom et ModDevGradle). Pas de couche d'abstraction tierce embarquée comme Architectury. Un nouveau mod part directement de cette organisation ; LyphPortals y passera au portage vers la prochaine version.
-- Le loader du modpack sera choisi d'après les mods qu'on veut y mettre (MODPACK.md).
-- Un petit ajout de confort est un module de LyphEssentials, pas un mod à part (voir BRAND.md, règle du 2026-12-10). Chaque module : son package, son interrupteur dans la configuration et sa section dans la doc du dépôt.
-- **Chaque mod Lyph embarque LyphCore** (jar-in-jar) et déclare sa configuration par son API, pour apparaître dans le gestionnaire du menu Échap (voir BRAND.md, décision du 2026-12-10). Pas de bibliothèque de configuration tierce.
-- **Partage de jars entre mods Lyph** (LyphCore, jars d'API) : par le dépôt Maven public [Lyphmods/maven](https://github.com/Lyphmods/maven) (décision de Lyphmeno, 2026-12-10). Chaque mod y publie ses versions depuis sa CI ; personne n'y écrit à la main ; un mod qui en dépend déclare la version voulue dans `gradle.properties`. Le jeton d'écriture est le secret d'organisation `MAVEN_TOKEN`, réservé aux dépôts publics (voir « Dépôts publics » ci-dessous). Écarté : copier les jars dans `libs/` (à recopier dans chaque dépôt à chaque version), GitHub Packages (jeton même pour lire).
+## Platform
+- Fabric to start with (quick to follow new versions, Sodium and Iris ecosystem). Java and Minecraft version: the latest.
+- **Every Lyph mod runs on Fabric and on NeoForge**, on a shared `core/` base (Lyphmeno's rule, 2026-12-08). Not the old Forge: modern content and big modpacks moved to NeoForge; to be revisited only if a mod the pack can't do without exists only for Forge. Each mod must therefore **move easily between Fabric and NeoForge** (Lyphmeno's request, 2026-12-08): a common module (`core/` logic and Minecraft code without loader API) and a thin module per loader (events, networking, registration, loader-specific mixins), following the usual "multiloader" model (Fabric Loom and ModDevGradle). No embedded third-party abstraction layer such as Architectury. A new mod starts directly from this layout; LyphPortals will move to it when ported to the next version.
+- The modpack's loader will be chosen from the mods we want in it (MODPACK.md).
+- A small quality-of-life addition is a LyphEssentials module, not a separate mod (see BRAND.md, rule of 2026-12-10). Each module: its own package, its switch in the configuration and its section in the repository's docs.
+- **Every Lyph mod embeds LyphCore** (jar-in-jar) and declares its configuration through its API, so it shows up in the Escape-menu manager (see BRAND.md, decision of 2026-12-10). No third-party configuration library.
+- **Sharing jars between Lyph mods** (LyphCore, API jars): through the public Maven repository [Lyphmods/maven](https://github.com/Lyphmods/maven) (Lyphmeno's decision, 2026-12-10). Each mod publishes its versions there from its CI; nobody writes to it by hand; a mod that depends on one declares the wanted version in `gradle.properties`. The write token is the organization secret `MAVEN_TOKEN`, reserved for public repositories (see "Public repositories" below). Rejected: copying jars into `libs/` (to be re-copied into every repository at every version), GitHub Packages (token needed even to read).
 
 ## Architecture
-- `core/` : Java pur, **aucun import `net.minecraft.*` ni `net.fabricmc.*`** (JOML autorisé). Toute la logique qui peut y vivre y vit, avec des tests JUnit. Ce code ne bouge pas d'une version du jeu à l'autre.
-- `src/main` : code commun serveur et client ; `src/client` : client uniquement. Jamais de référence au client depuis `src/main`.
-- Une couche d'adaptation mince est la seule à toucher le jeu.
-- Contenu piloté par données (tags, recettes JSON, configuration) plutôt que codé en dur.
-- Rendu : par l'abstraction GPU de Minecraft (OpenGL et Vulkan), jamais d'appels OpenGL directs.
+- `core/`: pure Java, **no `net.minecraft.*` or `net.fabricmc.*` import** (JOML allowed). All the logic that can live there lives there, with JUnit tests. This code does not move from one game version to the next.
+- `src/main`: code shared by server and client; `src/client`: client only. Never a reference to the client from `src/main`.
+- A thin adaptation layer is the only one touching the game.
+- Data-driven content (tags, JSON recipes, configuration) rather than hard-coded.
+- Rendering: through Minecraft's GPU abstraction (OpenGL and Vulkan), never direct OpenGL calls.
 
-## Touches
-- **Toute touche ajoutée par un mod est une touche du jeu**, modifiable par le joueur dans Options › Commandes, rangée dans une catégorie au nom du mod (`KeyMapping`, enregistré par l'API de chaque loader). Jamais de touche codée en dur. Une touche par défaut qui entre en conflit avec le jeu ou avec un mod cible est changée (règle de Lyphmeno, 2026-12-10).
+## Keys
+- **Every key added by a mod is a game key**, rebindable by the player in Options › Controls, filed in a category named after the mod (`KeyMapping`, registered through each loader's API). Never a hard-coded key. A default key that conflicts with the game or with a target mod is changed (Lyphmeno's rule, 2026-12-10).
 
-## Compatibilité avec les autres mods
-- **Fabric API avant les mixins.** Un mixin seulement en dernier recours, commenté avec la raison pour laquelle aucune API ne convient. Jamais `@Overwrite`. Préférer MixinExtras (`@WrapOperation`, `@ModifyExpressionValue`) à `@Redirect`, qui empêche les autres mods de modifier le même endroit.
-- Intégrations avec d'autres mods dans un package `compat/`, chargé seulement si le mod est présent (`FabricLoader.isModLoaded`, plugin de mixins conditionnel). Leurs API en dépendance de **compilation seulement** : rien n'est embarqué.
-- Chaque dépôt tient `docs/COMPATIBILITY.md` : chaque mixin (cible, type, raison, risque de conflit), les mods cibles et leur état testé par version.
-- Mods cibles par défaut : Sodium, Iris avec un pack de shaders (référence : Bliss), ImmediatelyFast, Entity Culling, Lithium, Distant Horizons ou Voxy, et les mods du pack au fur et à mesure.
-- Un lancement de développement avec ces mods (ex. `./gradlew runShaders`), pour que chaque test en jeu teste aussi la compatibilité.
+## Compatibility with other mods
+- **Fabric API before mixins.** A mixin only as a last resort, commented with the reason no API fits. Never `@Overwrite`. Prefer MixinExtras (`@WrapOperation`, `@ModifyExpressionValue`) over `@Redirect`, which prevents other mods from changing the same spot.
+- Integrations with other mods go in a `compat/` package, loaded only if the mod is present (`FabricLoader.isModLoaded`, conditional mixin plugin). Their APIs are **compile-only** dependencies: nothing is embedded.
+- Each repository keeps `docs/COMPATIBILITY.md`: every mixin (target, type, reason, conflict risk), the target mods and their tested state per version.
+- Default target mods: Sodium, Iris with a shader pack (reference: Bliss), ImmediatelyFast, Entity Culling, Lithium, Distant Horizons or Voxy, and the pack's mods as they come.
+- A development launch with these mods (e.g. `./gradlew runShaders`), so every in-game test also tests compatibility.
 
-## Mises à jour
-- Chaque dépôt tient `docs/PORTING.md` : l'inventaire de chaque point de contact avec Minecraft (mixins, classes, méthodes, pourquoi), et la procédure de portage qu'un agent peut suivre seul.
-- Versions épinglées dans `gradle.properties`.
-- Toujours vérifier une classe ou une méthode de Minecraft dans les sources (`./gradlew genSources`) plutôt que de deviner son nom.
+## Updates
+- Each repository keeps `docs/PORTING.md`: the inventory of every contact point with Minecraft (mixins, classes, methods, why), and the porting procedure an agent can follow alone.
+- Versions pinned in `gradle.properties`.
+- Always check a Minecraft class or method in the sources (`./gradlew genSources`) rather than guessing its name.
 
-## Qualité
-- Code propre et lisible sur la durée : petites classes à une responsabilité, noms explicites, pas de code mort ni de code « au cas où ».
-- Chaque classe publique a une Javadoc courte qui dit **pourquoi** elle existe.
-- Duplication ou raccourci temporaire : corrigé tout de suite, ou noté dans la section « Dette technique » de la roadmap.
-- `./gradlew test` passe avant de déclarer une tâche finie ; la CI lance `./gradlew build` à chaque push.
-- Code, commentaires et noms en anglais ; docs en français ; indentation par tabulations.
+## Quality
+- Clean code, readable over time: small single-responsibility classes, explicit names, no dead code or "just in case" code.
+- Every public class has a short Javadoc saying **why** it exists.
+- Duplication or temporary shortcut: fixed right away, or noted in the "Technical debt" section of the roadmap.
+- `./gradlew test` passes before a task is declared done; CI runs `./gradlew build` on every push.
+- Tab indentation.
 
-## Documentation pensée pour l'IA
-- `CLAUDE.md` à la racine : court, il renvoie vers ce handbook et vers `docs/`.
-- `docs/README.md` indexe toute la doc du dépôt. Au minimum : `ROADMAP.md`, `DECISIONS.md`, `ARCHITECTURE.md`, `COMPATIBILITY.md`, `PORTING.md`, `IN_GAME_TESTING.md`.
-- Une décision prise → une entrée dans `DECISIONS.md`, avec la date et la raison. Ce qui y est décidé ne se change pas sans accord de Lyphmeno.
-- Ce qui doit être vérifié en jeu est dit clairement à Lyphmeno, avec quoi regarder, et écrit dans `IN_GAME_TESTING.md`.
-- Une correction que Lyphmeno a dû faire deux fois devient une règle courte dans `CLAUDE.md`.
-- Une session de Claude Code par tâche, puis `/clear` : la doc sert de mémoire, pas l'historique de la conversation.
+## Languages
+Lyphmeno's decision (2026-12-11): **everything written in a repository is in English** (code, comments, identifiers, commits, README, `CLAUDE.md`, `docs/`, handbook), because the repositories are public. **Conversations with Lyphmeno are in French.** Docs written before that date were translated on 2026-12-11. In-game text is translated through the lang files (`en_us`, `fr_fr` at least).
 
-## Dépôts publics
-Décision de Lyphmeno (2026-12-11) : les dépôts Lyph sont **publics**, sous licence All Rights Reserved (le code se lit, il ne se réutilise pas). Raisons : CI gratuite et sans limite de minutes (le plan gratuit limite les dépôts privés à 2 000 minutes par mois pour toute l'organisation), et secrets d'organisation utilisables (le plan gratuit les refuse aux dépôts privés). Conséquences :
-- Rien de personnel ni de secret dans un dépôt, un commit ou un message (GIT.md, « Pas de prénom sur GitHub ») : ce qui est poussé est lisible par tous, et un commit retiré de l'historique reste consultable par son identifiant.
-- Un secret ne s'écrit jamais dans un fichier : il va dans les secrets GitHub (organisation de préférence).
-- Avant de rendre public un dépôt resté privé, vérifier tout son historique (noms, adresses, jetons) et le réécrire si besoin, **avant** le passage en public. Fait le 2026-12-11 pour handbook et LyphPortals.
+## AI-oriented documentation
+- `CLAUDE.md` at the root: short, it points to this handbook and to `docs/`.
+- `docs/README.md` indexes all of the repository's docs. At minimum: `ROADMAP.md`, `DECISIONS.md`, `ARCHITECTURE.md`, `COMPATIBILITY.md`, `PORTING.md`, `IN_GAME_TESTING.md`.
+- A decision taken → an entry in `DECISIONS.md`, with the date and the reason. What is decided there does not change without Lyphmeno's agreement.
+- What must be checked in game is told clearly to Lyphmeno, with what to look at, and written in `IN_GAME_TESTING.md`.
+- A correction Lyphmeno had to make twice becomes a short rule in `CLAUDE.md`.
+- One Claude Code session per task, then `/clear`: the docs are the memory, not the conversation history.
+
+## Public repositories
+Lyphmeno's decision (2026-12-11): Lyph repositories are **public**, under an All Rights Reserved licence (the code can be read, not reused). Reasons: free CI with no minute limit (the free plan limits private repositories to 2,000 minutes a month for the whole organization), and organization secrets usable (the free plan refuses them to private repositories). Consequences:
+- Nothing personal or secret in a repository, a commit or a message (GIT.md, "No real name on GitHub"): what is pushed can be read by anyone, and a commit removed from history can still be viewed by its id.
+- A secret is never written in a file: it goes into GitHub secrets (organization level preferably).
+- Before making a still-private repository public, check its whole history (names, addresses, tokens) and rewrite it if needed, **before** it goes public. Done on 2026-12-11 for handbook and LyphPortals.

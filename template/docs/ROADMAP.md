@@ -1,12 +1,12 @@
-# Feuille de route
+# Roadmap
 
-## Étape en cours
-_(Décrire l'étape, son critère de fin, et les cases à cocher.)_
+## Current step
+_(Describe the step, its completion criterion, and the checkboxes.)_
 
-- [ ] Mise en place du dépôt depuis le modèle Lyph
+- [ ] Set up the repository from the Lyph template
 
-## Étapes suivantes
-_(Liste ordonnée.)_
+## Next steps
+_(Ordered list.)_
 
-## Dette technique
-_(Duplications et raccourcis temporaires, avec ce qu'il faudrait faire.)_
+## Technical debt
+_(Duplications and temporary shortcuts, with what should be done.)_

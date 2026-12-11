@@ -1,36 +1,36 @@
-# Direction artistique
+# Art direction
 
-_En cours de définition (2026-12-08). Les règles marquées « proposé » attendent les références visuelles pour être validées._
+_Being defined (2026-12-08). Rules marked "proposed" are waiting for visual references to be validated._
 
-## Décidé
-- **Pas de texture pack** : un style proche du vanilla, qui s'intègre partout, à côté du jeu de base comme des autres mods.
-- **Référence positive : Create**, qui « passe parfaitement » à côté du vanilla.
-- **Anti-référence : les mods aux couleurs flashy et aux formes qui ne respectent pas le cubique du jeu** (nombre de mods de RLCraft, par exemple).
-- La compagne de Lyphmeno aide sur le design : planche de références, motif signature.
+## Decided
+- **No texture pack**: a style close to vanilla, which fits in everywhere, next to the base game as well as other mods.
+- **Positive reference: Create**, which "fits perfectly" next to vanilla.
+- **Negative reference: mods with flashy colours and shapes that don't respect the game's cubic look** (many RLCraft mods, for instance).
+- Lyphmeno's partner helps with design: reference board, signature motif.
 
-## Règles techniques (proposé)
-- **16×16**, comme le vanilla. Create est lui aussi en 16×16 : ce n'est pas la résolution qui fait un objet « cheap », c'est l'usage des pixels.
-- **Densité de pixels uniforme** : 1 pixel = 1/16 de bloc, y compris sur les modèles 3D. Pas de cubes étirés, pas de petites pièces en résolution plus fine. C'est ce qui respecte le « cubique ».
-- **Matériaux pris au vanilla** : partir des teintes des matériaux du jeu (cuivre, deepslate, améthyste…) pour qu'un objet s'intègre sans effort. Couleurs légèrement désaturées ; un seul accent de couleur par objet.
-- **Ombrage** : 4 à 5 nuances par matériau, du très sombre au très clair. Ombres plus froides, lumières plus chaudes (hue shifting), plutôt que la même teinte assombrie. Lumière venant du haut à gauche.
-- **Contours** en teinte foncée du matériau, pas en noir. Aplats groupés plutôt que pixels de bruit.
-- **Validation en contexte** : chaque texture montrée en taille réelle, dans l'inventaire et posée, à côté d'objets vanilla et d'autres mods Lyph. Un objet beau seul peut détonner dans un inventaire.
+## Technical rules (proposed)
+- **16×16**, like vanilla. Create is 16×16 too: resolution is not what makes an item look "cheap", the use of the pixels is.
+- **Uniform pixel density**: 1 pixel = 1/16 of a block, 3D models included. No stretched cubes, no small parts at a finer resolution. That is what respects the "cubic" look.
+- **Materials taken from vanilla**: start from the hues of the game's materials (copper, deepslate, amethyst…) so an item fits in effortlessly. Slightly desaturated colours; a single colour accent per item.
+- **Shading**: 4 to 5 shades per material, from very dark to very light. Cooler shadows, warmer highlights (hue shifting), rather than the same hue darkened. Light coming from the top left.
+- **Outlines** in a dark shade of the material, not black. Grouped flat areas rather than noisy pixels.
+- **Validation in context**: every texture shown at real size, in the inventory and placed, next to vanilla items and other Lyph mods. An item that looks good alone can clash in an inventory.
 
-## Sons (décidé, 2026-12-11)
-Décision de Lyphmeno : un mod Lyph est **immersif comme le jeu de base**. Ce qu'on fait s'entend, et les autres l'entendent comme en vanilla.
-- **Entendu par tous** : une action qui fait un son en vanilla en fait un chez nous, et les joueurs autour l'entendent. Le serveur joue le son pour les autres ; le joueur qui agit l'entend tout de suite de son côté, sans attendre le serveur (`Level#playSound` avec ce joueur en entité exclue). Un son purement client n'est réservé qu'à l'interface (clic de bouton, par exemple).
-- **Sons du jeu d'abord** : reprendre un son vanilla proche (longue-vue, bundle, coffre, armure…). Il est déjà dans le style, sous-titré dans toutes les langues, et les packs de ressources le changent partout.
-- **Son nouveau seulement si rien ne convient** : déclaré dans `sounds.json`, avec un sous-titre (en_us et fr_fr) et la bonne catégorie de volume (`SoundSource` : joueurs, blocs, ambiance…). Format Ogg Vorbis, mono pour un son placé dans le monde.
-- **Licence** : uniquement des sons libres, de préférence **CC0** (aucune obligation) ; CC-BY accepté si on crédite l'auteur. Chaque son ajouté est noté dans `docs/CREDITS.md` du dépôt : fichier, source, auteur, licence. Jamais de son pris dans un autre jeu ou un autre mod. Sources sûres : Freesound (filtre « Creative Commons 0 »), Kenney (packs audio en CC0), OpenGameArt (filtre CC0).
-- **Choisir à l'oreille** : l'agent propose des sons vanilla ou des candidats avec leur lien, Lyphmeno écoute et choisit.
+## Sounds (decided, 2026-12-11)
+Lyphmeno's decision: a Lyph mod is **as immersive as the base game**. What you do can be heard, and others hear it as in vanilla.
+- **Heard by everyone**: an action that makes a sound in vanilla makes one with us, and the players around hear it. The server plays the sound for the others; the acting player hears it immediately on their side, without waiting for the server (`Level#playSound` with that player as the excluded entity). A client-only sound is reserved for the interface (a button click, for example).
+- **Game sounds first**: reuse a close vanilla sound (spyglass, bundle, chest, armour…). It already fits the style, is subtitled in every language, and resource packs change it everywhere.
+- **A new sound only if nothing fits**: declared in `sounds.json`, with a subtitle (en_us and fr_fr) and the right volume category (`SoundSource`: players, blocks, ambient…). Ogg Vorbis format, mono for a sound placed in the world.
+- **Licence**: free sounds only, preferably **CC0** (no obligations); CC-BY accepted if the author is credited. Every sound added is recorded in the repository's `docs/CREDITS.md`: file, source, author, licence. Never a sound taken from another game or another mod. Safe sources: Freesound ("Creative Commons 0" filter), Kenney (CC0 audio packs), OpenGameArt (CC0 filter).
+- **Choose by ear**: the agent proposes vanilla sounds or candidates with their link, Lyphmeno listens and chooses.
 
-## Ce que l'agent sait faire, et pas
-- Un agent dessine par code et vérifie le rendu par capture : il est fiable pour la palette, la silhouette, la cohérence et la déclinaison d'un style. Il est moyen pour l'ombrage fin fait main.
-- Circuit réaliste : l'agent produit une base cohérente ; Lyphmeno (ou un humain) retouche les détails dans Blockbench ou Aseprite, ou décrit précisément ce qui ne va pas.
-- Exemple de ce qu'on veut éviter : l'objet du Lieur de failles (LyphPortals), jugé « cheap » par manque d'ombrage, de texture et de contraste.
+## What the agent can and cannot do
+- An agent draws through code and checks the result with screenshots: it is reliable for palette, silhouette, consistency and declining a style. It is average at fine hand shading.
+- Realistic workflow: the agent produces a consistent base; Lyphmeno (or a human) touches up the details in Blockbench or Aseprite, or describes precisely what is wrong.
+- Example of what we want to avoid: the Rift Binder item (LyphPortals), judged "cheap" for lack of shading, texture and contrast.
 
-## À venir
-- `refs/` : planche de 5 à 10 références, **une phrase par image** sur ce qui plaît.
-- Mots d'ambiance, et mots contre (ce qu'on ne veut pas).
-- Motif signature commun aux mods Lyph.
-- Palette de la marque (fichier `.gpl` ou `.hex`).
+## Coming
+- `refs/`: a board of 5 to 10 references, **one sentence per image** on what we like.
+- Mood words, and counter-words (what we don't want).
+- A signature motif shared by Lyph mods.
+- The brand palette (`.gpl` or `.hex` file).

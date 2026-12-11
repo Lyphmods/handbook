@@ -1,3 +1,3 @@
-# Tests en jeu
+# In-game testing
 
-Ce que Lyphmeno doit vérifier lui-même, une section par fonctionnalité, **sur les deux loaders** (`./gradlew :fabric:runClient`, `./gradlew :neoforge:runClient`) : ce qu'on doit voir, ce qui est attendu pour l'instant (limites connues).
+What Lyphmeno must check himself, one section per feature, **on both loaders** (`./gradlew :fabric:runClient`, `./gradlew :neoforge:runClient`): what should be seen, what is expected for now (known limits).

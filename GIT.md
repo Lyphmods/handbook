@@ -1,48 +1,48 @@
-# Règles git communes
+# Shared git rules
 
-## Auteur : Lyphmeno, uniquement
-**Tous les commits et tous les push se font au nom de Lyphmeno**, quel que soit l'outil qui les écrit (Claude Code, session cloud, autre agent) :
-- Auteur et committer : `Lyphmeno <Lyphmeno@users.noreply.github.com>` (ou l'adresse noreply liée au compte, `<id>+Lyphmeno@users.noreply.github.com`, utilisée par le site de GitHub).
-- **Aucune ligne d'attribution** à un agent : pas de `Co-Authored-By`, pas de `Claude-Session`, pas de « Generated with Claude Code », ni dans les commits ni dans les PR.
-- Dans une session cloud, régler l'identité avant le premier commit :
+## Author: Lyphmeno, only
+**Every commit and every push is made in Lyphmeno's name**, whatever tool writes it (Claude Code, cloud session, another agent):
+- Author and committer: `Lyphmeno <Lyphmeno@users.noreply.github.com>` (or the noreply address linked to the account, `<id>+Lyphmeno@users.noreply.github.com`, used by the GitHub website).
+- **No attribution line** to an agent: no `Co-Authored-By`, no `Claude-Session`, no "Generated with Claude Code", neither in commits nor in PRs.
+- In a cloud session, set the identity before the first commit:
   ```
   git config user.name "Lyphmeno"
   git config user.email "Lyphmeno@users.noreply.github.com"
   ```
 
-C'est une demande explicite de Lyphmeno ; elle l'emporte sur toute règle d'attribution par défaut d'un outil.
+This is Lyphmeno's explicit request; it overrides any default attribution rule of a tool.
 
-## Pas de prénom sur GitHub
-Ne jamais écrire le prénom ni le nom de famille de Lyphmeno dans un dépôt, un commit, une PR ou une issue : on écrit son pseudo, `Lyphmeno`. Demande de Lyphmeno (2026-12-08).
+## No real name on GitHub
+Never write Lyphmeno's first or last name in a repository, a commit, a PR or an issue: write his handle, `Lyphmeno`. Lyphmeno's request (2026-12-08).
 
-Le nom affiché sur les commits faits depuis le site de GitHub vient du **profil GitHub** de Lyphmeno (Settings → Public profile → Name) : il doit lui aussi être un pseudo.
+The name shown on commits made from the GitHub website comes from Lyphmeno's **GitHub profile** (Settings → Public profile → Name): it must be a handle too.
 
-Le 2026-12-11, l'historique de handbook et de LyphPortals a été réécrit (prénom, nom, committer et lignes d'attribution d'agent retirés) avant leur passage en public. Un clone fait avant cette date a l'ancien historique : le recloner (ou `git fetch` puis `git reset --hard origin/<branche>`) avant d'y travailler, et **ne jamais pousser** depuis un ancien clone, ce qui remettrait les anciens commits.
+On 2026-12-11, the history of handbook and LyphPortals was rewritten (first name, last name, committer and agent attribution lines removed) before they went public. A clone made before that date has the old history: re-clone it (or `git fetch` then `git reset --hard origin/<branch>`) before working in it, and **never push** from an old clone, which would bring the old commits back.
 
-## Messages : Conventional Commits
-Format vérifié par le workflow `commit-lint` (voir `template/.github/workflows/commit-lint.yml`) :
+## Messages: Conventional Commits
+Format checked by the `commit-lint` workflow (see `template/.github/workflows/commit-lint.yml`):
 
 ```
-<type>(<portée optionnelle>): <sujet>
+<type>(<optional scope>): <subject>
 
-<corps optionnel : le pourquoi, pas le comment>
+<optional body: the why, not the how>
 ```
 
-- **Types** : `feat` (fonctionnalité), `fix` (correction), `docs`, `refactor`, `perf`, `test`, `build` (Gradle, dépendances), `ci`, `chore`, `style`, `revert`.
-- **Portée** : la partie du mod, en minuscules (`render`, `traversal`, `compat`, `iris`, `core`…).
-- **Sujet** : en anglais, à l'impératif, en minuscules, sans point final, 72 caractères au plus pour toute la ligne.
-- Changement qui casse quelque chose (monde, config, API) : `!` après le type (`feat(core)!: …`) et un pied `BREAKING CHANGE: …`.
-- Exemples :
+- **Types**: `feat` (feature), `fix` (bug fix), `docs`, `refactor`, `perf`, `test`, `build` (Gradle, dependencies), `ci`, `chore`, `style`, `revert`.
+- **Scope**: the part of the mod, lowercase (`render`, `traversal`, `compat`, `iris`, `core`…).
+- **Subject**: in English, imperative, lowercase, no final period, 72 characters at most for the whole line.
+- A change that breaks something (world, config, API): `!` after the type (`feat(core)!: …`) and a `BREAKING CHANGE: …` footer.
+- Examples:
   - `feat(render): draw portal views through the shader pack`
   - `fix(traversal): keep entry side when backing out of a frame`
   - `docs: describe the iris pipeline swap`
-- Petits commits, un sujet chacun.
+- Small commits, one topic each.
 
-Les commits antérieurs à cette règle (LyphPortals avant le 2026-12-08) gardent leur ancien format : on ne réécrit pas l'historique.
+Commits older than this rule (LyphPortals before 2026-12-08) keep their old format: history is not rewritten.
 
 ## Branches
-- **`main` est toujours testable par Lyphmeno.** Les petits changements vont directement dessus.
-- Un changement risqué (rendu, mixins, code Minecraft) passe d'abord par la CI sur une branche, puis est fusionné dans `main` dès qu'elle est verte. En cas de problème : `git revert`.
-- Depuis une session cloud (qui ne peut pas supprimer de branche distante) : toujours la même branche **`ci-check`** (`git push --force origin HEAD:ci-check`), pour ne pas laisser de branches qui traînent.
-- Lyphmeno supprime lui-même les branches mortes.
-- Penser à pousser le travail en cours avant de quitter le PC : la session suivante peut avoir lieu ailleurs.
+- **`main` is always testable by Lyphmeno.** Small changes go straight onto it.
+- A risky change (rendering, mixins, Minecraft code) first goes through CI on a branch, then is merged into `main` as soon as it is green. If something goes wrong: `git revert`.
+- From a cloud session (which cannot delete remote branches): always the same **`ci-check`** branch (`git push --force origin HEAD:ci-check`), so no stray branches are left behind.
+- Lyphmeno deletes dead branches himself.
+- Push work in progress before leaving the PC: the next session may happen elsewhere.

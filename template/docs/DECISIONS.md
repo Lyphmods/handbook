@@ -1,9 +1,9 @@
-# Décisions
+# Decisions
 
-Une entrée par décision : date, titre, ce qui est décidé, pourquoi, ce qui a été écarté. Ce qui est décidé ici ne change pas sans accord explicite de Lyphmeno. Les décisions communes à tous les mods sont dans Lyphmods/handbook.
+One entry per decision: date, title, what is decided, why, what was rejected. What is decided here does not change without Lyphmeno's explicit agreement. Decisions shared by all mods are in Lyphmods/handbook.
 
-## AAAA-MM-JJ — Fabric + NeoForge, Minecraft <version>, Java <version>
-Règles communes Lyph (handbook, ENGINEERING.md) : deux loaders dès le départ, organisation multiloader. Version : la dernière disponible sur les deux loaders.
+## YYYY-MM-DD — Fabric + NeoForge, Minecraft <version>, Java <version>
+Shared Lyph rules (handbook, ENGINEERING.md): two loaders from the start, multiloader layout. Version: the latest available on both loaders.
 
-## Ouvert
-- Licence du mod.
+## Open
+- The mod's licence.

@@ -1,16 +1,16 @@
-# Compatibilité avec les autres mods
+# Compatibility with other mods
 
-Règles : Lyphmods/handbook, ENGINEERING.md (API du loader avant les mixins, jamais `@Overwrite`, MixinExtras plutôt que `@Redirect`, `compat/` isolé).
+Rules: Lyphmods/handbook, ENGINEERING.md (loader API before mixins, never `@Overwrite`, MixinExtras rather than `@Redirect`, isolated `compat/`).
 
-## Nos mixins
-| Mixin | Loader | Cible | Type | Pourquoi aucune API ne convient | Risque de conflit |
+## Our mixins
+| Mixin | Loader | Target | Type | Why no API fits | Conflict risk |
 |---|---|---|---|---|---|
 
-## Mods cibles
-| Mod | Version testée | État | Notes |
+## Target mods
+| Mod | Tested version | State | Notes |
 |---|---|---|---|
-| Sodium | | Non testé | |
-| Iris + Bliss | | Non testé | |
-| ImmediatelyFast | | Non testé | |
-| Entity Culling | | Non testé | |
-| Lithium | | Non testé | |
+| Sodium | | Not tested | |
+| Iris + Bliss | | Not tested | |
+| ImmediatelyFast | | Not tested | |
+| Entity Culling | | Not tested | |
+| Lithium | | Not tested | |

@@ -1,13 +1,13 @@
-# Ce qu'il reste à faire
+# What is left to do
 
-Vue courte. Le détail est dans [ROADMAP.md](ROADMAP.md). **À mettre à jour à chaque fin de tâche.**
+Short view. The details are in [ROADMAP.md](ROADMAP.md). **Update at the end of every task.**
 
-_Dernière mise à jour : AAAA-MM-JJ._
+_Last updated: YYYY-MM-DD._
 
-## Priorités
+## Priorities
 
-## À vérifier en jeu (Lyphmeno)
+## To check in game (Lyphmeno)
 
-## À décider (Lyphmeno)
+## To decide (Lyphmeno)
 
-## Plus tard
+## Later

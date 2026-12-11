@@ -1,15 +1,15 @@
 # Architecture
 
-Organisation multiloader (handbook, ENGINEERING.md).
+Multiloader layout (handbook, ENGINEERING.md).
 
 ```
-build-logic/   plugins Gradle partagés : lyph-common, lyph-loader
-common/        Minecraft vanilla (NeoForm), aucun import de loader
-  core/        Java pur (aucun import Minecraft ni loader), testé par JUnit
-  client/      code client uniquement (rendu, entrées)
-  compat/      adaptations à d'autres mods, chargées seulement s'ils sont présents
-fabric/        point d'entrée et code propre à Fabric
-neoforge/      point d'entrée et code propre à NeoForge
+build-logic/   shared Gradle plugins: lyph-common, lyph-loader
+common/        vanilla Minecraft (NeoForm), no loader import
+  core/        pure Java (no Minecraft or loader import), tested with JUnit
+  client/      client-only code (rendering, input)
+  compat/      adaptations to other mods, loaded only if they are present
+fabric/        entry point and Fabric-specific code
+neoforge/      entry point and NeoForge-specific code
 ```
 
-_(Décrire chaque package et chaque classe importante au fur et à mesure : une ligne, sa responsabilité.)_
+_(Describe each package and each important class as you go: one line, its responsibility.)_

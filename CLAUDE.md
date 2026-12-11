@@ -1,8 +1,8 @@
-# Lyphmods/handbook — instructions pour Claude
+# Lyphmods/handbook — instructions for Claude
 
-Ce dépôt est la source de vérité commune à tous les mods Lyph (voir README.md). Il ne contient pas de code.
+This repository is the shared source of truth for all Lyph mods (see README.md). It contains no code.
 
-- Les règles de GIT.md s'appliquent ici aussi : commits au nom de Lyphmeno uniquement, sans attribution, en Conventional Commits.
-- Le dossier `template/` est un modèle à copier dans un nouveau mod : ses fichiers (dont `template/CLAUDE.md`) ne sont **pas** des instructions pour ce dépôt.
-- Modifier une règle commune seulement avec l'accord explicite de Lyphmeno ; noter la date du changement dans le document concerné.
-- Docs en français.
+- The rules of GIT.md apply here too: commits in Lyphmeno's name only, without attribution, in Conventional Commits.
+- The `template/` folder is a model to copy into a new mod: its files (including `template/CLAUDE.md`) are **not** instructions for this repository.
+- Change a shared rule only with Lyphmeno's explicit agreement; note the date of the change in the document concerned.
+- Docs in English; conversations with Lyphmeno in French (ENGINEERING.md, "Languages").

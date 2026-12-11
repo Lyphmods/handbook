@@ -1,12 +1,12 @@
-# Portage vers une nouvelle version de Minecraft
+# Porting to a new Minecraft version
 
-## Procédure
-1. Mettre à jour `gradle.properties` : Minecraft, NeoForm, Fabric (https://fabricmc.net/develop) et NeoForge (https://projects.neoforged.net/neoforged/neoforge).
-2. `./gradlew build` : corriger, `common` d'abord puis chaque loader, les erreurs de compilation en suivant l'inventaire ci-dessous.
-3. Vérifier chaque mixin dans les nouvelles sources : la cible existe-t-elle encore, au même endroit ?
-4. Repasser la liste de `IN_GAME_TESTING.md` sur les deux loaders et les mods cibles de `COMPATIBILITY.md`.
-5. Noter dans `DECISIONS.md` ce qui a changé.
+## Procedure
+1. Update `gradle.properties`: Minecraft, NeoForm, Fabric (https://fabricmc.net/develop) and NeoForge (https://projects.neoforged.net/neoforged/neoforge).
+2. `./gradlew build`: fix the compile errors, `common` first then each loader, following the inventory below.
+3. Check each mixin in the new sources: does the target still exist, in the same place?
+4. Go through `IN_GAME_TESTING.md` again on both loaders and the target mods of `COMPATIBILITY.md`.
+5. Note in `DECISIONS.md` what changed.
 
-## Inventaire des points de contact avec Minecraft
-| Classe ou méthode | Module | Utilisée par | Pourquoi |
+## Inventory of contact points with Minecraft
+| Class or method | Module | Used by | Why |
 |---|---|---|---|

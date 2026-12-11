@@ -1,21 +1,21 @@
 # Lyph — handbook
 
-Source de vérité commune à **tous les mods Lyph** et au modpack. Chaque mod a son propre dépôt dans l'organisation [Lyphmods](https://github.com/Lyphmods), avec son `CLAUDE.md` et ses `docs/` ; ce qui vaut pour tous vit ici, et nulle part ailleurs.
+The shared source of truth for **all Lyph mods** and the modpack. Each mod has its own repository in the [Lyphmods](https://github.com/Lyphmods) organization, with its `CLAUDE.md` and its `docs/`; what applies to all of them lives here, and nowhere else.
 
-## Pour un agent (Claude Code, Claude sur claude.ai)
-- Lire ce handbook **avant** de travailler sur un mod Lyph : `BRAND.md`, `ENGINEERING.md`, `GIT.md`, puis `STYLE.md` si la tâche touche aux visuels.
-- Ce qui est écrit ici ne se change pas sans accord explicite de Lyphmeno. Une décision commune nouvelle → elle est ajoutée ici, pas dans le dépôt d'un mod.
-- Les règles d'un mod précis (sa roadmap, ses décisions) restent dans son dépôt.
+## For an agent (Claude Code, Claude on claude.ai)
+- Read this handbook **before** working on a Lyph mod: `BRAND.md`, `ENGINEERING.md`, `GIT.md`, then `STYLE.md` if the task touches visuals or sounds.
+- Nothing written here changes without Lyphmeno's explicit agreement. A new shared decision is added here, not in a mod's repository.
+- The rules of a specific mod (its roadmap, its decisions) stay in its repository.
 
 ## Index
-| Document | Contenu |
+| Document | Contents |
 |---|---|
-| [BRAND.md](BRAND.md) | La marque Lyph, la liste des mods, les conventions de nommage |
-| [ENGINEERING.md](ENGINEERING.md) | Architecture, compatibilité avec les autres mods, mises à jour, doc pensée pour l'IA |
-| [GIT.md](GIT.md) | Auteur des commits, format des messages (Conventional Commits), branches, CI |
-| [STYLE.md](STYLE.md) | Direction artistique : textures, modèles, palette (en cours de définition) |
-| [MODPACK.md](MODPACK.md) | Le modpack : packwiz, choix du loader, critères pour ajouter un mod |
-| [template/](template/) | Point de départ d'un nouveau mod : `CLAUDE.md`, docs de départ, CI |
+| [BRAND.md](BRAND.md) | The Lyph brand, the list of mods, naming conventions |
+| [ENGINEERING.md](ENGINEERING.md) | Architecture, compatibility with other mods, updates, AI-oriented docs, languages |
+| [GIT.md](GIT.md) | Commit author, message format (Conventional Commits), branches, CI |
+| [STYLE.md](STYLE.md) | Art direction: textures, models, palette (being defined), sounds |
+| [MODPACK.md](MODPACK.md) | The modpack: packwiz, loader choice, criteria for adding a mod |
+| [template/](template/) | Starting point for a new mod: `CLAUDE.md`, starter docs, CI |
 
-## Créer un nouveau mod
-Suivre [template/README.md](template/README.md).
+## Creating a new mod
+Follow [template/README.md](template/README.md).

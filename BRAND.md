@@ -1,52 +1,52 @@
-# Marque Lyph
+# The Lyph brand
 
-Lyph regroupe les mods Minecraft de Lyphmeno (Lyphmeno), sur le modèle des développeurs qui publient plusieurs mods sous un même nom (Alex's Mobs…). Objectif final : un **gros modpack immersif** réunissant les mods Lyph et des mods tiers (voir MODPACK.md).
+Lyph gathers Lyphmeno's Minecraft mods, like developers who publish several mods under one name (Alex's Mobs…). End goal: a **big immersive modpack** bringing together Lyph mods and third-party mods (see MODPACK.md).
 
-## Les mods
-| Mod | Dépôt | État |
+## The mods
+| Mod | Repository | State |
 |---|---|---|
-| LyphCore | [Lyphmods/LyphCore](https://github.com/Lyphmods/LyphCore) | En développement (2026-12-10), Minecraft 26.3 : bibliothèque commune embarquée dans chaque mod Lyph (configuration, gestionnaire de mods dans le menu Échap, voir plus bas). Configuration, synchronisation et gestionnaire codés, CI verte ; à vérifier en jeu. Version 0.1.0 publiée dans Lyphmods/maven (2026-12-11) ; une nouvelle version part dès que `version` monte sur `main`. Intégration dans un mod : son docs/API.md |
-| LyphEssentials | [Lyphmods/LyphEssentials](https://github.com/Lyphmods/LyphEssentials) | En développement (2026-12-11), Minecraft 26.3 : petits ajouts de confort en modules. Premier module, la poubelle : codé, CI verte, LyphCore 0.1.0 embarqué et chargé sur les deux loaders ; à vérifier en jeu. Prochain module : le zoom |
-| LyphPortals | [Lyphmods/LyphPortals](https://github.com/Lyphmods/LyphPortals) | **En pause** (2026-12-08) jusqu'à la version de Minecraft qui ajoutera la nouvelle dimension annoncée pour 2027, probablement la version jouée ; voir son docs/TODO.md |
-| LyphBackpack | [Lyphmods/LyphBackpack](https://github.com/Lyphmods/LyphBackpack) | En développement, Minecraft 26.3 ; spécification dans son docs/SPEC.md. Codé, CI verte sur les deux loaders, à vérifier en jeu (2026-12-11) : sac à dos objet, posé, porté sur le dos (touche B) et dessiné sur le dos ; emplacements spécialisés longue-vue (zoom en maintenant C, options dans LyphCore 0.1.0 embarqué) et lanterne (pendue au sac ; éclaire posé, et porté avec LambDynamicLights). À venir : sac de couchage si LyphSleepingBag est installé (dépendance optionnelle, attend son jar d'API dans Lyphmods/maven), mods d'emplacements, améliorations sur un thème propre (améthyste ?) plutôt que fer, diamant, netherite. Premier mod Fabric + NeoForge dès le départ |
-| LyphSleepingBag | [Lyphmods/LyphSleepingBag](https://github.com/Lyphmods/LyphSleepingBag) | En développement (2026-12-09), Minecraft 26.3 ; spécification dans son docs/SPEC.md : sac de couchage en 16 couleurs, pour dormir n'importe où et passer la nuit sans changer son point de réapparition. Autonome ; LyphBackpack l'accroche sur le sac s'il est présent, par une API publique |
+| LyphCore | [Lyphmods/LyphCore](https://github.com/Lyphmods/LyphCore) | In development (2026-12-10), Minecraft 26.3: shared library embedded in every Lyph mod (configuration, mod manager in the Escape menu, see below). Configuration, sync and manager coded, CI green; to be checked in game. Version 0.1.0 published in Lyphmods/maven (2026-12-11); a new version goes out as soon as `version` is bumped on `main`. Integrating it into a mod: its docs/API.md |
+| LyphEssentials | [Lyphmods/LyphEssentials](https://github.com/Lyphmods/LyphEssentials) | In development (2026-12-11), Minecraft 26.3: small quality-of-life additions as modules. First module, the trash can: coded, CI green, LyphCore 0.1.0 embedded and loaded on both loaders; to be checked in game. Next module: the zoom |
+| LyphPortals | [Lyphmods/LyphPortals](https://github.com/Lyphmods/LyphPortals) | **Paused** (2026-12-08) until the Minecraft version that adds the new dimension announced for 2027, probably the version played; see its docs/TODO.md |
+| LyphBackpack | [Lyphmods/LyphBackpack](https://github.com/Lyphmods/LyphBackpack) | In development, Minecraft 26.3; specification in its docs/SPEC.md. Coded, CI green on both loaders, to be checked in game (2026-12-11): backpack as an item, placed, worn on the back (B key) and drawn on the back; specialized slots for a spyglass (zoom by holding C, options in the embedded LyphCore 0.1.0, sounds heard by everyone) and a lantern (hanging on the backpack; lights up when placed, and when worn with LambDynamicLights). Coming: sleeping bag if LyphSleepingBag is installed (optional dependency, waiting for its API jar in Lyphmods/maven), slot mods, crafting grid, upgrades on a theme of their own (amethyst?) rather than iron, diamond, netherite. First mod on Fabric + NeoForge from the start |
+| LyphSleepingBag | [Lyphmods/LyphSleepingBag](https://github.com/Lyphmods/LyphSleepingBag) | In development (2026-12-09), Minecraft 26.3; specification in its docs/SPEC.md: a sleeping bag in 16 colours, to sleep anywhere and skip the night without changing the respawn point. Standalone; LyphBackpack hangs it on the backpack if present, through a public API |
 
-## LyphCore : bibliothèque commune et gestionnaire de mods
-Décision de Lyphmeno (2026-12-10) : `Lyphmods/LyphCore` (mod ID `lyph_core`) est la bibliothèque commune à tous les mods Lyph. Rôle, et rien d'autre tant que deux mods n'ont pas besoin d'autre chose :
-- la configuration de chaque mod Lyph ;
-- un bouton « Lyph » dans le menu Échap, qui ouvre un gestionnaire listant les mods Lyph installés et leurs options ;
-- la synchronisation serveur → client des réglages.
+## LyphCore: shared library and mod manager
+Lyphmeno's decision (2026-12-10): `Lyphmods/LyphCore` (mod ID `lyph_core`) is the library shared by all Lyph mods. Its role, and nothing else until two mods need something else:
+- the configuration of each Lyph mod;
+- a "Lyph" button in the Escape menu, opening a manager that lists the installed Lyph mods and their options;
+- server → client sync of settings.
 
-Trois sortes d'options dans le gestionnaire :
-1. **Client** (affichage, sons…) : chaque joueur décide pour lui, effet immédiat.
-2. **Gameplay serveur** (ex. la tombe) : le propriétaire du monde décide pour tous ; en solo c'est le joueur, sur un serveur seul un op peut les changer (grisées pour les autres).
-3. **Contenu enregistré** (blocs, objets) : ne se retire pas en partie ; au plus on coupe sa recette ou son comportement. Le désinstaller, c'est retirer le `.jar`.
+Three kinds of options in the manager:
+1. **Client** (display, sounds…): each player decides for themselves, immediate effect.
+2. **Server gameplay** (e.g. the grave): the world owner decides for everyone; in single player it's the player, on a server only an op can change them (greyed out for the others).
+3. **Registered content** (blocks, items): cannot be partly removed; at most its recipe or behaviour is turned off. Uninstalling it means removing the `.jar`.
 
-Chaque mod Lyph **embarque** LyphCore (jar-in-jar, Fabric et NeoForge) : le joueur n'a rien à installer en plus, et le loader garde la version la plus récente quand plusieurs mods l'embarquent. Son API ne fait donc qu'ajouter entre deux versions, jamais retirer ni changer (sinon version majeure et `BREAKING CHANGE`). Raison : un menu unique pour tous les mods Lyph, même installés seuls, sans l'erreur « dépendance manquante » des bibliothèques à télécharger à part.
+Every Lyph mod **embeds** LyphCore (jar-in-jar, Fabric and NeoForge): the player has nothing extra to install, and the loader keeps the newest version when several mods embed it. Its API therefore only adds between versions, never removes or changes (otherwise major version and `BREAKING CHANGE`). Reason: a single menu for all Lyph mods, even installed alone, without the "missing dependency" error of libraries downloaded separately.
 
-## Petits mods de confort : LyphEssentials
-Règle de Lyphmeno (2026-12-10) : un **petit ajout de confort** (quelques classes, sans nouveaux blocs, objets ni textures) ne prend pas son propre dépôt. Il devient un **module de LyphEssentials** (dépôt `Lyphmods/LyphEssentials`, mod ID `lyph_essentials`), qu'on active ou désactive dans la configuration, sur le modèle de Quark. Un ajout qui prend de l'ampleur (blocs, objets, textures, API dont d'autres mods dépendent) a son propre dépôt `Lyphmods/Lyph<Nom>`, comme LyphSleepingBag. Raison : le montage Fabric + NeoForge et les docs obligatoires coûtent plus cher que le code d'un petit mod.
+## Small quality-of-life mods: LyphEssentials
+Lyphmeno's rule (2026-12-10): a **small quality-of-life addition** (a few classes, no new blocks, items or textures) does not get its own repository. It becomes a **LyphEssentials module** (repository `Lyphmods/LyphEssentials`, mod ID `lyph_essentials`), switched on or off in the configuration, like Quark. An addition that grows (blocks, items, textures, an API other mods depend on) gets its own repository `Lyphmods/Lyph<Name>`, like LyphSleepingBag. Reason: the Fabric + NeoForge setup and the mandatory docs cost more than the code of a small mod.
 
-Liste de Lyphmeno (2026-12-11), classée selon cette règle :
-- **Modules de LyphEssentials** : poubelle (une amélioration « poubelle » pour LyphBackpack plus tard).
-- **Dans LyphBackpack** (décision de Lyphmeno, 2026-12-11) : un emplacement longue-vue, qui donne le zoom tant qu'elle y est rangée, et un emplacement lanterne, à côté de l'emplacement sac de couchage.
-- **Mods à part** (blocs, objets ou textures) : la tombe (LyphGraves, nom provisoire) ; un système de tri complet (tri, tout déplacer, vider dans les coffres proches selon des catégories modifiables, coffres assignés à une catégorie : LyphSorting, nom provisoire) ; un artefact de stockage d'expérience dans la direction artistique Lyph (à regrouper avec d'autres artefacts s'il y en a).
+Lyphmeno's list (2026-12-11), sorted by this rule:
+- **LyphEssentials modules**: trash can (a "trash" upgrade for LyphBackpack later).
+- **In LyphBackpack** (Lyphmeno's decision, 2026-12-11): a spyglass slot, which gives the zoom while a spyglass is stored in it, and a lantern slot, next to the sleeping bag slot.
+- **Separate mods** (blocks, items or textures): the grave (LyphGraves, working name); a full sorting system (sort, move all, empty into nearby chests by editable categories, chests assigned to a category: LyphSorting, working name); an experience-storage artefact in the Lyph art direction (to be grouped with other artefacts if there are any).
 
-Idée (2026-12-08) : des mods Lyph « de base » (essentials), dont une **tombe** qui protège l'inventaire à la mort ; LyphBackpack laisse donc tomber le sac à la mort, comme un objet.
+Idea (2026-12-08): "basic" Lyph mods (essentials), including a **grave** that protects the inventory on death; LyphBackpack therefore drops the backpack on death, as an item.
 
-Idée en cours : refaire des mods appréciés qui ne sont plus disponibles sur les versions récentes ou pas sur le bon loader. Avant d'en reprendre un, **vérifier sa licence** : une licence libre (MIT, LGPL, MPL…) permet de le porter ; « All Rights Reserved » interdit de reprendre son code ou ses textures, on recode alors l'idée de zéro, avec nos propres assets.
+Idea in progress: remake well-liked mods that are no longer available on recent versions or not on the right loader. Before taking one up, **check its licence**: a free licence (MIT, LGPL, MPL…) allows porting it; "All Rights Reserved" forbids reusing its code or textures, so the idea is recoded from scratch, with our own assets.
 
-## Conventions de nommage
-| Élément | Convention | Exemple |
+## Naming conventions
+| Element | Convention | Example |
 |---|---|---|
-| Nom affiché | `Lyph<Nom>` | LyphPortals |
-| Dépôt GitHub | `Lyphmods/Lyph<Nom>` | Lyphmods/LyphPortals |
-| Mod ID | `lyph_<nom>` (minuscules, tiret bas) | `lyph_portals` |
-| Package Java | `io.github.lyphmods.<nom>` (ou un domaine, si Lyphmeno en achète un) | `io.github.lyphmods.portals` |
-| Fichier jar | `lyph_<nom>-<version>+<mc>` | `lyph_portals-0.1.0+26.2.jar` |
+| Display name | `Lyph<Name>` | LyphPortals |
+| GitHub repository | `Lyphmods/Lyph<Name>` | Lyphmods/LyphPortals |
+| Mod ID | `lyph_<name>` (lowercase, underscore) | `lyph_portals` |
+| Java package | `io.github.lyphmods.<name>` (or a domain, if Lyphmeno buys one) | `io.github.lyphmods.portals` |
+| Jar file | `lyph_<name>-<version>+<mc>` | `lyph_portals-0.1.0+26.2.jar` |
 
-Le mod ID se fixe **avant toute sortie** : le changer ensuite change l'identifiant de tous les objets et blocs, et les mondes existants les perdent.
+The mod ID is fixed **before any release**: changing it afterwards changes the id of every item and block, and existing worlds lose them.
 
-## Plus tard
-- Organisation « Lyph » sur Modrinth, qui regroupe les mods et le pack.
-- Une icône commune déclinée par mod, et un motif signature (voir STYLE.md).
+## Later
+- A "Lyph" organization on Modrinth, grouping the mods and the pack.
+- A shared icon declined per mod, and a signature motif (see STYLE.md).

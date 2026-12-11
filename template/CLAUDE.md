@@ -1,40 +1,40 @@
-# {{NAME}} — instructions pour Claude
+# {{NAME}} — instructions for Claude
 
-Mod Fabric + NeoForge de la marque Lyph : {{PITCH}}
+Fabric + NeoForge mod of the Lyph brand: {{PITCH}}
 
-## Règles communes à tous les mods Lyph
-Elles vivent dans le dépôt **[Lyphmods/handbook](https://github.com/Lyphmods/handbook)** et s'appliquent ici sans exception :
-- `ENGINEERING.md` : architecture multiloader (`core/` en Java pur), compatibilité avec les autres mods, mises à jour, qualité, doc.
-- `GIT.md` : **commits et push au nom de Lyphmeno uniquement**, sans ligne d'attribution ; messages en **Conventional Commits** ; `main` toujours testable ; branche `ci-check`.
-- `BRAND.md` (nommage) et `STYLE.md` (direction artistique, avant de toucher aux visuels).
+## Rules shared by all Lyph mods
+They live in the **[Lyphmods/handbook](https://github.com/Lyphmods/handbook)** repository and apply here without exception:
+- `ENGINEERING.md`: multiloader architecture (`core/` in pure Java), compatibility with other mods, updates, quality, docs, languages (docs in English, conversations with Lyphmeno in French).
+- `GIT.md`: **commits and pushes in Lyphmeno's name only**, without attribution lines; messages in **Conventional Commits**; `main` always testable; `ci-check` branch.
+- `BRAND.md` (naming) and `STYLE.md` (art direction and sounds, before touching visuals or sounds).
 
-Dans une session cloud, rattacher aussi `Lyphmods/handbook` en lecture et le lire avant de commencer. Sur le PC de Lyphmeno, le lire sur GitHub ou dans un clone voisin.
+In a cloud session, also attach `Lyphmods/handbook` read-only and read it before starting. On Lyphmeno's PC, read it on GitHub or in a neighbouring clone.
 
-## Avant de commencer une tâche
-1. Lire `docs/TODO.md` (vue courte) puis `docs/ROADMAP.md` : l'étape en cours.
-2. Lire `docs/SPEC.md` pour le comportement attendu, `docs/ARCHITECTURE.md` si la tâche touche à plusieurs modules.
-3. Lire `docs/DECISIONS.md` avant de remettre en cause un choix.
+## Before starting a task
+1. Read `docs/TODO.md` (short view) then `docs/ROADMAP.md`: the current step.
+2. Read `docs/SPEC.md` for the expected behaviour, `docs/ARCHITECTURE.md` if the task touches several modules.
+3. Read `docs/DECISIONS.md` before questioning a choice.
 
 ## Modules
-- `common/` : tout ce qui ne dépend pas d'un loader. Package `core` = Java pur (vérifié par `CoreIsolationTest`) ; package `client` = client uniquement.
-- `fabric/`, `neoforge/` : minces. Seulement les entrées du loader, ses événements, son réseau et ses enregistrements.
-- `compat/` : intégrations avec d'autres mods, chargées seulement s'ils sont présents.
+- `common/`: everything that doesn't depend on a loader. Package `core` = pure Java (checked by `CoreIsolationTest`); package `client` = client only.
+- `fabric/`, `neoforge/`: thin. Only the loader's entry points, events, networking and registration.
+- `compat/`: integrations with other mods, loaded only if they are present.
 
-## Commandes
-- `./gradlew :common:test` : tests unitaires (rapides, sans Minecraft). **À lancer avant de déclarer une tâche finie.**
-- `./gradlew build` : compilation des trois modules, tests et jars.
-- `./gradlew :fabric:runClient` / `:neoforge:runClient` (et `runServer`) : lancer le jeu (vérifications visuelles par Lyphmeno).
-- Sources de Minecraft : celles du module `common` (NeoForm). Vérifier une classe ou une méthode plutôt que deviner.
+## Commands
+- `./gradlew :common:test`: unit tests (fast, without Minecraft). **Run before declaring a task done.**
+- `./gradlew build`: compiles the three modules, tests and jars.
+- `./gradlew :fabric:runClient` / `:neoforge:runClient` (and `runServer`): launch the game (visual checks by Lyphmeno).
+- Minecraft sources: those of the `common` module (NeoForm). Check a class or method rather than guessing.
 
-## Travailler sans pouvoir lancer Gradle (session cloud sans réseau)
-- Pousser sur `ci-check` (`git push --force origin HEAD:ci-check`), puis lire le résultat avec `gh api repos/Lyphmods/{{NAME}}/actions/runs?branch=ci-check` et les logs des jobs (`gh api .../actions/jobs/<id>/logs`).
-- Référence d'API : les sources de Fabric API (`git clone --depth 1 -b <mc> https://github.com/FabricMC/fabric`) et de NeoForge (`git clone --depth 1 -b <mc>.x https://github.com/neoforged/NeoForge`) ; les patchs NeoForge (`patches/net/minecraft/...`) et les mixins de Fabric API montrent la forme des méthodes vanilla.
+## Working without Gradle (cloud session without network)
+- Push to `ci-check` (`git push --force origin HEAD:ci-check`), then read the result with `gh api repos/Lyphmods/{{NAME}}/actions/runs?branch=ci-check` and the job logs (`gh api .../actions/jobs/<id>/logs`).
+- API reference: the sources of Fabric API (`git clone --depth 1 -b <mc> https://github.com/FabricMC/fabric`) and NeoForge (`git clone --depth 1 -b <mc>.x https://github.com/neoforged/NeoForge`); the NeoForge patches (`patches/net/minecraft/...`) and Fabric API's mixins show the shape of vanilla methods.
 
-## Ce qui est propre à ce mod
-_(À compléter au fil du projet : commandes de lancement particulières, pièges, règles spécifiques. Créer un doc dans `docs/` plutôt que d'allonger ce fichier.)_
+## Specific to this mod
+_(To be filled in as the project goes: special launch commands, pitfalls, specific rules. Create a doc in `docs/` rather than growing this file.)_
 
-## Fin de tâche
-1. `./gradlew :common:test` passe (ou la CI est verte, en session cloud).
-2. `docs/ROADMAP.md` et `docs/TODO.md` à jour.
-3. Toute décision → `docs/DECISIONS.md` ; tout point de contact avec Minecraft → `docs/PORTING.md` ; tout mixin → `docs/COMPATIBILITY.md`.
-4. Ce qui doit être vérifié en jeu : le dire à Lyphmeno, avec quoi regarder, **sur les deux loaders**, et l'écrire dans `docs/IN_GAME_TESTING.md`.
+## End of task
+1. `./gradlew :common:test` passes (or CI is green, in a cloud session).
+2. `docs/ROADMAP.md` and `docs/TODO.md` up to date.
+3. Every decision → `docs/DECISIONS.md`; every contact point with Minecraft → `docs/PORTING.md`; every mixin → `docs/COMPATIBILITY.md`.
+4. What must be checked in game: tell Lyphmeno, with what to look at, **on both loaders**, and write it in `docs/IN_GAME_TESTING.md`.

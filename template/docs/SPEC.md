@@ -1,15 +1,15 @@
-# Spécification de {{NAME}}
+# {{NAME}} specification
 
-Ce que le mod fait, vu du joueur, et ce qui se passe dans les cas limites. Les choix marqués **(proposé)** attendent la validation de Lyphmeno (questions en bas de page) ; le reste est décidé (DECISIONS.md).
+What the mod does, from the player's point of view, and what happens in edge cases. Choices marked **(proposed)** are waiting for Lyphmeno's validation (questions at the bottom of the page); the rest is decided (DECISIONS.md).
 
-_Dernière mise à jour : AAAA-MM-JJ._
+_Last updated: YYYY-MM-DD._
 
-_(Une section par fonctionnalité : ce que voit le joueur, puis les cas limites — multijoueur, mort, déconnexion et crash, dimensions, eau, place insuffisante, explosion, pistons, autres mods. Pour chaque cas, ce qui arrive aux objets : jamais de duplication ni de perte silencieuse.)_
+_(One section per feature: what the player sees, then the edge cases — multiplayer, death, disconnection and crash, dimensions, water, not enough room, explosion, pistons, other mods. For each case, what happens to the items: never duplication nor silent loss.)_
 
-## 1. Les objets et les blocs
-| Élément | Forme | Rôle |
+## 1. Items and blocks
+| Element | Form | Role |
 |---|---|---|
 
-## Hors périmètre (pour l'instant)
+## Out of scope (for now)
 
-## Questions ouvertes (Lyphmeno)
+## Open questions (Lyphmeno)
