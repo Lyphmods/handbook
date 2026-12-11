@@ -17,6 +17,8 @@ Ne jamais écrire le prénom ni le nom de famille de Lyphmeno dans un dépôt, u
 
 Le nom affiché sur les commits faits depuis le site de GitHub vient du **profil GitHub** de Lyphmeno (Settings → Public profile → Name) : il doit lui aussi être un pseudo.
 
+Le 2026-12-11, l'historique de handbook et de LyphPortals a été réécrit (prénom, nom, committer et lignes d'attribution d'agent retirés) avant leur passage en public. Un clone fait avant cette date a l'ancien historique : le recloner (ou `git fetch` puis `git reset --hard origin/<branche>`) avant d'y travailler, et **ne jamais pousser** depuis un ancien clone, ce qui remettrait les anciens commits.
+
 ## Messages : Conventional Commits
 Format vérifié par le workflow `commit-lint` (voir `template/.github/workflows/commit-lint.yml`) :
 

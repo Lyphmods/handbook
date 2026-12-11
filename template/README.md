@@ -12,7 +12,7 @@ neoforge/      point d'entrée et code propre à NeoForge (ModDevGradle)
 La configuration Gradle n'est pas copiée ici : elle évolue avec chaque version de Minecraft, et la plus à jour est celle du mod Lyph multiloader le plus récent (aujourd'hui [LyphBackpack](https://github.com/Lyphmods/LyphBackpack), 2026-12-08).
 
 ## Étapes
-1. **Lyphmeno** crée le dépôt vide `Lyphmods/Lyph<Nom>` (privé). Un agent ne peut pas créer de dépôt.
+1. **Lyphmeno** crée le dépôt vide `Lyphmods/Lyph<Nom>` (public : ENGINEERING.md, « Dépôts publics »). Un agent ne peut pas créer de dépôt.
 2. Copier le contenu de ce dossier à la racine du nouveau dépôt, y compris `.github/`.
 3. Reprendre de LyphBackpack : `settings.gradle`, `build.gradle`, `gradle.properties`, `build-logic/`, `gradle/`, `gradlew`, `gradlew.bat`, `.gitignore`, `.gitattributes`, et les `build.gradle` de `common/`, `fabric/`, `neoforge/`. Vérifier les versions (https://fabricmc.net/develop, https://projects.neoforged.net/neoforged/neoforge, NeoForm pour `common`) : la dernière version de Minecraft **disponible sur les deux loaders**.
 4. Remplacer partout les marqueurs (y compris dans `.github/smoke-server.sh`) : `{{NAME}}` (ex. `LyphBackpack`), `{{MOD_ID}}` (ex. `lyph_backpack`), `{{PACKAGE}}` (ex. `io.github.lyphmods.backpack`), `{{PITCH}}` (une phrase : ce que fait le mod).

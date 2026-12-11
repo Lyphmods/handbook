@@ -11,7 +11,7 @@ Trois exigences pour chaque mod Lyph, parce qu'il finira dans un gros modpack :
 - Le loader du modpack sera choisi d'après les mods qu'on veut y mettre (MODPACK.md).
 - Un petit ajout de confort est un module de LyphEssentials, pas un mod à part (voir BRAND.md, règle du 2026-12-10). Chaque module : son package, son interrupteur dans la configuration et sa section dans la doc du dépôt.
 - **Chaque mod Lyph embarque LyphCore** (jar-in-jar) et déclare sa configuration par son API, pour apparaître dans le gestionnaire du menu Échap (voir BRAND.md, décision du 2026-12-10). Pas de bibliothèque de configuration tierce.
-- **Partage de jars entre mods Lyph** (LyphCore, jars d'API) : par le dépôt Maven public [Lyphmods/maven](https://github.com/Lyphmods/maven) (décision de Lyphmeno, 2026-12-10). Chaque mod y publie ses versions depuis sa CI ; personne n'y écrit à la main ; un mod qui en dépend déclare la version voulue dans `gradle.properties`. Les dépôts des mods restent privés. Écarté : copier les jars dans `libs/` (à recopier dans chaque dépôt à chaque version), GitHub Packages (jeton même pour lire).
+- **Partage de jars entre mods Lyph** (LyphCore, jars d'API) : par le dépôt Maven public [Lyphmods/maven](https://github.com/Lyphmods/maven) (décision de Lyphmeno, 2026-12-10). Chaque mod y publie ses versions depuis sa CI ; personne n'y écrit à la main ; un mod qui en dépend déclare la version voulue dans `gradle.properties`. Le jeton d'écriture est le secret d'organisation `MAVEN_TOKEN`, réservé aux dépôts publics (voir « Dépôts publics » ci-dessous). Écarté : copier les jars dans `libs/` (à recopier dans chaque dépôt à chaque version), GitHub Packages (jeton même pour lire).
 
 ## Architecture
 - `core/` : Java pur, **aucun import `net.minecraft.*` ni `net.fabricmc.*`** (JOML autorisé). Toute la logique qui peut y vivre y vit, avec des tests JUnit. Ce code ne bouge pas d'une version du jeu à l'autre.
@@ -49,3 +49,9 @@ Trois exigences pour chaque mod Lyph, parce qu'il finira dans un gros modpack :
 - Ce qui doit être vérifié en jeu est dit clairement à Lyphmeno, avec quoi regarder, et écrit dans `IN_GAME_TESTING.md`.
 - Une correction que Lyphmeno a dû faire deux fois devient une règle courte dans `CLAUDE.md`.
 - Une session de Claude Code par tâche, puis `/clear` : la doc sert de mémoire, pas l'historique de la conversation.
+
+## Dépôts publics
+Décision de Lyphmeno (2026-12-11) : les dépôts Lyph sont **publics**, sous licence All Rights Reserved (le code se lit, il ne se réutilise pas). Raisons : CI gratuite et sans limite de minutes (le plan gratuit limite les dépôts privés à 2 000 minutes par mois pour toute l'organisation), et secrets d'organisation utilisables (le plan gratuit les refuse aux dépôts privés). Conséquences :
+- Rien de personnel ni de secret dans un dépôt, un commit ou un message (GIT.md, « Pas de prénom sur GitHub ») : ce qui est poussé est lisible par tous, et un commit retiré de l'historique reste consultable par son identifiant.
+- Un secret ne s'écrit jamais dans un fichier : il va dans les secrets GitHub (organisation de préférence).
+- Avant de rendre public un dépôt resté privé, vérifier tout son historique (noms, adresses, jetons) et le réécrire si besoin, **avant** le passage en public. Fait le 2026-12-11 pour handbook et LyphPortals.
