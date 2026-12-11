@@ -16,6 +16,14 @@ _En cours de définition (2026-12-08). Les règles marquées « proposé » atte
 - **Contours** en teinte foncée du matériau, pas en noir. Aplats groupés plutôt que pixels de bruit.
 - **Validation en contexte** : chaque texture montrée en taille réelle, dans l'inventaire et posée, à côté d'objets vanilla et d'autres mods Lyph. Un objet beau seul peut détonner dans un inventaire.
 
+## Sons (décidé, 2026-12-11)
+Décision de Lyphmeno : un mod Lyph est **immersif comme le jeu de base**. Ce qu'on fait s'entend, et les autres l'entendent comme en vanilla.
+- **Entendu par tous** : une action qui fait un son en vanilla en fait un chez nous, et les joueurs autour l'entendent. Le serveur joue le son pour les autres ; le joueur qui agit l'entend tout de suite de son côté, sans attendre le serveur (`Level#playSound` avec ce joueur en entité exclue). Un son purement client n'est réservé qu'à l'interface (clic de bouton, par exemple).
+- **Sons du jeu d'abord** : reprendre un son vanilla proche (longue-vue, bundle, coffre, armure…). Il est déjà dans le style, sous-titré dans toutes les langues, et les packs de ressources le changent partout.
+- **Son nouveau seulement si rien ne convient** : déclaré dans `sounds.json`, avec un sous-titre (en_us et fr_fr) et la bonne catégorie de volume (`SoundSource` : joueurs, blocs, ambiance…). Format Ogg Vorbis, mono pour un son placé dans le monde.
+- **Licence** : uniquement des sons libres, de préférence **CC0** (aucune obligation) ; CC-BY accepté si on crédite l'auteur. Chaque son ajouté est noté dans `docs/CREDITS.md` du dépôt : fichier, source, auteur, licence. Jamais de son pris dans un autre jeu ou un autre mod. Sources sûres : Freesound (filtre « Creative Commons 0 »), Kenney (packs audio en CC0), OpenGameArt (filtre CC0).
+- **Choisir à l'oreille** : l'agent propose des sons vanilla ou des candidats avec leur lien, Lyphmeno écoute et choisit.
+
 ## Ce que l'agent sait faire, et pas
 - Un agent dessine par code et vérifie le rendu par capture : il est fiable pour la palette, la silhouette, la cohérence et la déclinaison d'un style. Il est moyen pour l'ombrage fin fait main.
 - Circuit réaliste : l'agent produit une base cohérente ; Lyphmeno (ou un humain) retouche les détails dans Blockbench ou Aseprite, ou décrit précisément ce qui ne va pas.
