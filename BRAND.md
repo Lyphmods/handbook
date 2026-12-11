@@ -6,6 +6,7 @@ Lyph regroupe les mods Minecraft de Lyphmeno (Lyphmeno), sur le modèle des dév
 | Mod | Dépôt | État |
 |---|---|---|
 | LyphCore | [Lyphmods/LyphCore](https://github.com/Lyphmods/LyphCore) | En développement (2026-12-10), Minecraft 26.3 : bibliothèque commune embarquée dans chaque mod Lyph (configuration, gestionnaire de mods dans le menu Échap, voir plus bas). Configuration, synchronisation et gestionnaire codés, CI verte ; à vérifier en jeu. Version 0.1.0 publiée dans Lyphmods/maven (2026-12-11) ; une nouvelle version part dès que `version` monte sur `main`. Intégration dans un mod : son docs/API.md |
+| LyphEssentials | [Lyphmods/LyphEssentials](https://github.com/Lyphmods/LyphEssentials) | En développement (2026-12-11), Minecraft 26.3 : petits ajouts de confort en modules. Premier module, la poubelle : codé, CI verte, LyphCore 0.1.0 embarqué et chargé sur les deux loaders ; à vérifier en jeu. Prochain module : le zoom |
 | LyphPortals | [Lyphmods/LyphPortals](https://github.com/Lyphmods/LyphPortals) | **En pause** (2026-12-08) jusqu'à la version de Minecraft qui ajoutera la nouvelle dimension annoncée pour 2027, probablement la version jouée ; voir son docs/TODO.md |
 | LyphBackpack | [Lyphmods/LyphBackpack](https://github.com/Lyphmods/LyphBackpack) | En développement (2026-12-08), Minecraft 26.3 ; spécification dans son docs/SPEC.md : sac à dos porté sur le dos, posable ; améliorations sur un thème propre (améthyste ?) plutôt que fer, diamant, netherite. Porte un sac de couchage si LyphSleepingBag est installé (dépendance optionnelle). Premier mod Fabric + NeoForge dès le départ |
 | LyphSleepingBag | [Lyphmods/LyphSleepingBag](https://github.com/Lyphmods/LyphSleepingBag) | En développement (2026-12-09), Minecraft 26.3 ; spécification dans son docs/SPEC.md : sac de couchage en 16 couleurs, pour dormir n'importe où et passer la nuit sans changer son point de réapparition. Autonome ; LyphBackpack l'accroche sur le sac s'il est présent, par une API publique |
@@ -25,6 +26,10 @@ Chaque mod Lyph **embarque** LyphCore (jar-in-jar, Fabric et NeoForge) : le joue
 
 ## Petits mods de confort : LyphEssentials
 Règle de Lyphmeno (2026-12-10) : un **petit ajout de confort** (quelques classes, sans nouveaux blocs, objets ni textures) ne prend pas son propre dépôt. Il devient un **module de LyphEssentials** (dépôt `Lyphmods/LyphEssentials`, mod ID `lyph_essentials`), qu'on active ou désactive dans la configuration, sur le modèle de Quark. Un ajout qui prend de l'ampleur (blocs, objets, textures, API dont d'autres mods dépendent) a son propre dépôt `Lyphmods/Lyph<Nom>`, comme LyphSleepingBag. Raison : le montage Fabric + NeoForge et les docs obligatoires coûtent plus cher que le code d'un petit mod.
+
+Liste de Lyphmeno (2026-12-11), classée selon cette règle :
+- **Modules de LyphEssentials** : poubelle (une amélioration « poubelle » pour LyphBackpack plus tard), zoom.
+- **Mods à part** (blocs, objets ou textures) : la tombe (LyphGraves, nom provisoire) ; un système de tri complet (tri, tout déplacer, vider dans les coffres proches selon des catégories modifiables, coffres assignés à une catégorie : LyphSorting, nom provisoire) ; un artefact de stockage d'expérience dans la direction artistique Lyph (à regrouper avec d'autres artefacts s'il y en a).
 
 Idée (2026-12-08) : des mods Lyph « de base » (essentials), dont une **tombe** qui protège l'inventaire à la mort ; LyphBackpack laisse donc tomber le sac à la mort, comme un objet.
 
