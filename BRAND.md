@@ -28,7 +28,8 @@ Chaque mod Lyph **embarque** LyphCore (jar-in-jar, Fabric et NeoForge) : le joue
 Règle de Lyphmeno (2026-12-10) : un **petit ajout de confort** (quelques classes, sans nouveaux blocs, objets ni textures) ne prend pas son propre dépôt. Il devient un **module de LyphEssentials** (dépôt `Lyphmods/LyphEssentials`, mod ID `lyph_essentials`), qu'on active ou désactive dans la configuration, sur le modèle de Quark. Un ajout qui prend de l'ampleur (blocs, objets, textures, API dont d'autres mods dépendent) a son propre dépôt `Lyphmods/Lyph<Nom>`, comme LyphSleepingBag. Raison : le montage Fabric + NeoForge et les docs obligatoires coûtent plus cher que le code d'un petit mod.
 
 Liste de Lyphmeno (2026-12-11), classée selon cette règle :
-- **Modules de LyphEssentials** : poubelle (une amélioration « poubelle » pour LyphBackpack plus tard), zoom.
+- **Modules de LyphEssentials** : poubelle (une amélioration « poubelle » pour LyphBackpack plus tard).
+- **Dans LyphBackpack** (décision de Lyphmeno, 2026-12-11) : un emplacement longue-vue, qui donne le zoom tant qu'elle y est rangée, et un emplacement lanterne, à côté de l'emplacement sac de couchage.
 - **Mods à part** (blocs, objets ou textures) : la tombe (LyphGraves, nom provisoire) ; un système de tri complet (tri, tout déplacer, vider dans les coffres proches selon des catégories modifiables, coffres assignés à une catégorie : LyphSorting, nom provisoire) ; un artefact de stockage d'expérience dans la direction artistique Lyph (à regrouper avec d'autres artefacts s'il y en a).
 
 Idée (2026-12-08) : des mods Lyph « de base » (essentials), dont une **tombe** qui protège l'inventaire à la mort ; LyphBackpack laisse donc tomber le sac à la mort, comme un objet.
